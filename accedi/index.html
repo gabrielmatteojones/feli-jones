@@ -1,0 +1,20 @@
+---
+layout: default
+title: Accedi
+---
+<main class="wrap stretto"><h1>Entra in Feli Jones</h1><p class="lead">Inserisci la password della tua équipe.</p>
+<form id="f" class="azioni"><input id="pw" type="password" required autocomplete="current-password" aria-label="Password" placeholder="Password"><button class="btn pieno">Entra</button></form>
+<p id="msg" role="alert"></p></main>
+<script src="{{ '/assets/chiave.js' | relative_url }}"></script>
+<script>
+var app="{{ '/app/' | relative_url }}",enc="{{ '/assets/contenuti.enc.json' | relative_url }}";
+try{if(localStorage.getItem("fj-chiave"))location.replace(app)}catch(e){}
+document.getElementById("f").onsubmit=async function(e){
+  e.preventDefault();var m=document.getElementById("msg");m.textContent="Controllo…";
+  try{var box=await FJ.scarica(enc),raw=await FJ.deriva(document.getElementById("pw").value.trim(),box);
+    try{await FJ.apri(raw,box)}catch(x){m.textContent="Password errata. Riprova.";return}
+    try{localStorage.setItem("fj-chiave",raw)}catch(x){m.textContent="Il browser blocca il salvataggio: esci dalla navigazione privata.";return}
+    location.href=app;
+  }catch(x){m.textContent="Non riesco a caricare il portale. Controlla la connessione."}
+};
+</script>
