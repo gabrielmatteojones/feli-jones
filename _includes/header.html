@@ -1,0 +1,6 @@
+<header class="testata"><div class="wrap">
+<a class="logo" href="{{ '/?pubblico' | relative_url }}">Feli Jones</a>
+<button class="btn apri-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu">{% for m in site.data.menu %}{% if m.voci %}<div class="tendina"><button aria-expanded="false">{{ m.nome }} <span aria-hidden="true">▾</span></button><ul>{% for v in m.voci %}<li><a href="{{ v.url | relative_url }}"><b>{{ v.nome }}</b><small>{{ v.nota }}</small></a></li>{% endfor %}</ul></div>{% else %}<a href="{{ m.url | relative_url }}">{{ m.nome }}</a>{% endif %}{% endfor %}</nav>
+<div id="utente" class="spingi" data-base="{{ '/' | relative_url }}"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">Accedi</a></div>
+</div></header>

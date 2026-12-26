@@ -1,0 +1,11 @@
+<footer class="piede"><div class="wrap">
+<div class="colonne">
+<div><p class="logo">Feli Jones</p><p>{{ site.description }}.</p>{% if site.data.contatti.email != "" %}<p>{{ site.data.contatti.email }}</p>{% endif %}</div>
+<div><h4>Portale</h4><a href="{{ '/accedi/' | relative_url }}">Accedi</a><a href="{{ '/funzioni/' | relative_url }}">Funzioni</a><a href="{{ '/prezzi/' | relative_url }}">Prezzi</a></div>
+<div><h4>Risorse</h4><a href="{{ '/blog/' | relative_url }}">Blog</a><a href="{{ '/faq/' | relative_url }}">Domande frequenti</a></div>
+<div><h4>Feli Jones</h4><a href="{{ '/chi-siamo/' | relative_url }}">Chi siamo</a><a href="{{ '/contatti/' | relative_url }}">Contatti</a></div>
+<div><h4>Note legali</h4><a href="{{ '/privacy/' | relative_url }}">Privacy</a><a href="{{ '/cookie/' | relative_url }}">Cookie e memoria</a><a href="{{ '/termini/' | relative_url }}">Termini</a></div>
+<div><h4>Seguici</h4>{% for s in site.data.social %}{% if s.url != "" %}<a href="{{ s.url }}" rel="noopener">{{ s.nome }}</a>{% else %}<span>{{ s.nome }} (in arrivo)</span>{% endif %}{% endfor %}</div>
+</div>
+<p class="fondo">© {{ 'now' | date: '%Y' }} Feli Jones · Emergenze: 112</p>
+</div></footer>

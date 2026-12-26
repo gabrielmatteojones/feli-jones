@@ -1,0 +1,7 @@
+---
+layout: page
+title: Contatti
+sommario: Domande, proposte di giochi, richieste per la tua équipe.
+---
+{% if site.data.contatti.email != "" %}<p class="lead">Scrivi a {{ site.data.contatti.email }}</p>{% else %}<p class="lead">L'indirizzo per scriverci sarà pubblicato qui.</p>{% endif %}
+<h2>Social</h2><p class="azioni">{% for s in site.data.social %}{% if s.url != "" %}<a class="btn" href="{{ s.url }}">{{ s.nome }}</a>{% else %}<span class="btn spento">{{ s.nome }}, in arrivo</span>{% endif %}{% endfor %}</p>

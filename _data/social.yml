@@ -1,0 +1,5 @@
+# Incolla il link completo tra le virgolette. Se è vuoto, il social compare come "in arrivo".
+- {nome: Instagram, url: ""}
+- {nome: Facebook, url: ""}
+- {nome: TikTok, url: ""}
+- {nome: YouTube, url: ""}

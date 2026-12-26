@@ -1,0 +1,1 @@
+<a class="anteprima" href="{{ include.p.url | relative_url }}">{% assign n = 'blog/' | append: include.p.slug %}{% include img.html nome=n alt=include.p.title %}<small>{{ include.p.categoria }}</small><h3>{{ include.p.title }}</h3><p>{{ include.p.sommario }}</p></a>

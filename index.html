@@ -4,25 +4,27 @@ redirect_membri: true
 ---
 <div class="hero"><div class="wrap due">
 <div><h1>Domani cosa gli faccio fare?</h1>
-<p class="lead">Feli Jones è il portale di giochi, laboratori e schede per educatori e animatori. Scegli età e tempo, e hai il pomeriggio pronto.</p>
-<p class="azioni"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">Entra nel portale</a><a class="btn" href="#dentro">Scopri cosa c'è</a></p></div>
-<div class="mosaico" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="lead">Il registro dell'animatore: cerchi l'attività, la metti in agenda, fai l'appello e tieni il diario del gruppo.</p>
+<p class="azioni"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">Entra nel portale</a><a class="btn" href="{{ '/funzioni/' | relative_url }}">Guarda le funzioni</a></p></div>
+{% include img.html nome="hero" classe="quadra" alt="Un gruppo che gioca" %}
 </div></div>
 <main>
 <section class="wrap" id="dentro"><h2>Cosa trovi dentro</h2><div class="griglia">
-<div class="blocco" style="background:#d9432b;color:#fff6e0"><h3>31 attività</h3>Rompighiaccio, giochi di corsa, da pioggia, laboratori e grandi giochi.</div>
-<div class="blocco" style="background:#f4e04d;color:#17261c"><h3>La tua giornata</h3>Dici età, ore e spazio: il portale monta la scaletta.</div>
-<div class="blocco" style="background:#0b58a2;color:#fff6e0"><h3>Schede da stampare</h3>Bingo, presenze, emozioni, diploma, programmazione.</div>
-<div class="blocco" style="background:#f2a7c3;color:#2a120c"><h3>Strumenti</h3>Timer, squadre a sorte e segnapunti durante il gioco.</div>
+<a class="blocco c1" href="{{ '/funzioni/#cerca' | relative_url }}"><h3>31 attività</h3>Cercabili per età, tempo, spazio e tipo.</a>
+<a class="blocco c2" href="{{ '/funzioni/#agenda' | relative_url }}"><h3>Agenda e registro</h3>Programmi il mese e annoti com'è andata.</a>
+<a class="blocco c3" href="{{ '/funzioni/#gruppi' | relative_url }}"><h3>Gruppi e appello</h3>Presenze giorno per giorno.</a>
+<a class="blocco c4" href="{{ '/funzioni/#strumenti' | relative_url }}"><h3>Schede e strumenti</h3>Stampa, timer, squadre, punteggi.</a>
 </div></section>
-<section class="wrap" id="come"><h2>Come funziona</h2><ol class="passi">
-<li><b>Ricevi la password</b> dal responsabile della tua équipe.</li>
-<li><b>Accedi una volta.</b> Su quel dispositivo resti dentro.</li>
-<li><b>Scegli e parti:</b> apri un gioco, stampa la scheda, avvia il timer.</li>
+<section class="wrap"><h2>Pensato per</h2><div class="griglia tre">
+<div>{% include img.html nome="oratori" alt="Oratorio" %}<h3>Oratori</h3><p>Domeniche e campi estivi.</p></div>
+<div>{% include img.html nome="centri-estivi" alt="Centro estivo" %}<h3>Centri estivi</h3><p>Settimane intere già scalettate.</p></div>
+<div>{% include img.html nome="doposcuola" alt="Doposcuola" %}<h3>Doposcuola</h3><p>Attività brevi per il pomeriggio.</p></div>
+</div></section>
+<section class="wrap" id="come"><h2>Come si entra</h2><ol class="numeri">
+<li><b>Ricevi la password</b>Te la dà il responsabile della tua équipe.</li>
+<li><b>Accedi una volta</b>Su quel dispositivo resti dentro.</li>
+<li><b>Organizza</b>Crea il gruppo e metti la prima attività in agenda.</li>
 </ol></section>
-<section class="wrap" id="domande"><h2>Domande</h2>
-<details><summary>Per chi è?</summary><p>Oratori, centri estivi, doposcuola, ludoteche e associazioni.</p></details>
-<details><summary>Funziona dal telefono?</summary><p>Sì, si adatta allo schermo. Serve la connessione per aprirlo.</p></details>
-<details><summary>Come ottengo la password?</summary><p>Chiedila a chi gestisce il portale nella tua équipe.</p></details>
-<details><summary>Uso un computer condiviso, cosa faccio?</summary><p>Quando hai finito premi "Esci".</p></details>
-</section></main>
+<section class="wrap"><h2>Dal blog</h2><div class="griglia tre">{% for p in site.posts limit: 3 %}{% include anteprima.html p=p %}{% endfor %}</div></section>
+<section class="wrap"><div class="richiamo"><h2>Porta Feli Jones nella tua équipe</h2><a class="btn pieno" href="{{ '/prezzi/' | relative_url }}">Vedi i piani</a></div></section>
+</main>

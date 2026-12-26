@@ -1,0 +1,8 @@
+---
+layout: page
+title: Funzioni
+sommario: Come un registro elettronico, fatto per chi anima.
+---
+{% assign f = "cerca|Cerca attività|Un elenco da filtrare e ordinare per titolo, tipo, età e durata, in tabella o a schede.;agenda|Agenda|Il calendario del mese: scegli il giorno e programma le attività.;registro|Registro|Per ogni attività annoti se è stata fatta e com'è andata.;gruppi|Gruppi e appello|Elenchi con i soli nomi di battesimo e presenze per data.;strumenti|Schede e strumenti|Schede da stampare, timer, squadre a sorte e segnapunti." | split: ";" %}
+{% for r in f %}{% assign x = r | split: "|" %}<section class="due riga" id="{{ x[0] }}"><div><h2>{{ x[1] }}</h2><p class="lead">{{ x[2] }}</p></div>{% assign n = "funzione-" | append: x[0] %}{% assign t = x[1] %}{% include img.html nome=n alt=t %}</section>{% endfor %}
+<p>Agenda, registro e gruppi si salvano sul dispositivo che usi. Dal profilo puoi scaricare un backup e ricaricarlo altrove.</p>

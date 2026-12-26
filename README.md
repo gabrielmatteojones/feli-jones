@@ -1,16 +1,20 @@
 # Feli Jones
 
-Sito Jekyll per GitHub Pages con due aree:
+- `/` sito pubblico (funzioni, piani, blog, chi siamo, contatti, note legali)
+- `/app/` portale riservato con password
 
-- `/` sito pubblico: presentazione e accesso
-- `/app/` portale riservato: si apre con la password, poi il dispositivo la ricorda
+## Cose da compilare
+- Immagini: [IMMAGINI.md](IMMAGINI.md)
+- Social: `_data/social.yml`
+- Email e luogo: `_data/contatti.yml`
+- Prezzi e link di pagamento: `_data/piani.yml`
+- Menu a tendina: `_data/menu.yml`
+- Articoli: `_posts/AAAA-MM-GG-titolo.md`
+- Note legali: `privacy/`, `cookie/`, `termini/` (bozze)
 
-I contenuti del portale sono cifrati in `assets/contenuti.enc.json`.
-Testi in chiaro e istruzioni per aggiornarli: repository privato `feli-jones-contenuti`.
+## Pubblicare
+Settings, Pages, "Deploy from a branch", `main`, `/ (root)`. Con GitHub gratuito il repository deve essere pubblico.
 
-## Attivare GitHub Pages
-Settings, Pages, "Deploy from a branch", `main`, `/ (root)`.
-Con un account GitHub gratuito il repository deve prima essere pubblico (Settings, General, Change visibility).
-
-## Limiti dell'accesso
-La password è unica per tutta l'équipe. Per togliere l'accesso a qualcuno va cambiata e va sostituito anche `sale.txt` (nei contenuti).
+## Limiti
+La password è unica per l'équipe e i piani non bloccano funzioni diverse. Per account e pagamenti veri serve un servizio esterno.
+I testi delle attività sono cifrati; per modificarli vedi il repository privato `feli-jones-contenuti`.

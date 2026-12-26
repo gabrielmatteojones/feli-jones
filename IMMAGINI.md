@@ -1,0 +1,69 @@
+# Immagini da caricare
+
+Usa il nome indicato (vanno bene .jpg, .png o .webp, tutto in minuscolo).
+Per vedere sul sito dove va ogni foto, aggiungi `?segnaposto` in fondo all'indirizzo di una pagina.
+
+Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di minori riconoscibili senza il consenso scritto dei genitori.
+
+## Sito ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img))
+
+| File | Misure | Dove |
+|---|---|---|
+| hero | quadrata 1600×1600 | Home, in alto |
+| accedi | quadrata 1200×1200 | Pagina Accedi |
+| oratori | 1200×900 | Home, Pensato per |
+| centri-estivi | 1200×900 | Home, Pensato per |
+| doposcuola | 1200×900 | Home, Pensato per |
+| chi-siamo | 1200×900 | Chi siamo |
+| funzione-cerca | 1200×900 | Funzioni: cerca |
+| funzione-agenda | 1200×900 | Funzioni: agenda |
+| funzione-registro | 1200×900 | Funzioni: registro |
+| funzione-gruppi | 1200×900 | Funzioni: gruppi |
+| funzione-strumenti | 1200×900 | Funzioni: strumenti |
+
+## Blog ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/blog))
+
+| File | Misure |
+|---|---|
+| un-gioco-per-tutti | 1600×900 |
+| quando-due-litigano | 1600×900 |
+| spiegare-un-gioco | 1600×900 |
+| befana-senza-stress | 1600×900 |
+
+## Attività ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/attivita))
+
+Misure: 1200×900.
+
+| File | Attività |
+|---|---|
+| bandiera-genovese | Bandiera genovese |
+| caccia-al-tesoro-a-indizi | Caccia al tesoro a indizi |
+| cerca-qualcuno-che | Cerca qualcuno che |
+| cluedo-dal-vivo | Cluedo dal vivo |
+| due-verita-e-una-bugia | Due verità e una bugia |
+| gatto-e-topo | Gatto e topo |
+| gomitolo-dei-nomi | Gomitolo dei nomi |
+| i-buoni-propositi-in-barattolo | I buoni propositi in barattolo |
+| il-disegno-alla-cieca | Il disegno alla cieca |
+| il-giornale-del-centro | Il giornale del centro |
+| il-mercato-delle-nazioni | Il mercato delle nazioni |
+| il-murale-collettivo | Il murale collettivo |
+| il-telefono-disegnato | Il telefono disegnato |
+| il-vento-soffia | Il vento soffia |
+| kim-dei-sensi | Kim dei sensi |
+| la-calza-della-befana | La calza della Befana |
+| la-palla-delle-domande | La palla delle domande |
+| lanterne-di-carta | Lanterne di carta |
+| lupo-mangiafrutta | Lupo mangiafrutta |
+| lupus-in-fabula | Lupus in fabula |
+| marionette-di-calzini | Marionette di calzini |
+| mimo-a-squadre | Mimo a squadre |
+| olimpiadi-strampalate | Olimpiadi strampalate |
+| palla-prigioniera | Palla prigioniera |
+| serata-talent | Serata talent |
+| slime-di-amido | Slime di amido |
+| staffetta-dell-acqua | Staffetta dell'acqua |
+| staffetta-delle-scope | Staffetta delle scope |
+| storia-a-catena | Storia a catena |
+| tombola-mimata | Tombola mimata |
+| un-due-tre-stella | Un, due, tre, stella |

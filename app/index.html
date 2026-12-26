@@ -8,12 +8,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
 </head>
-<body data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-pubblico="{{ '/?pubblico' | relative_url }}">
-<header><div class="wrap"><a class="logo" href="#/">Feli Jones</a>
-<nav id="nav"></nav><button class="btn spingi" id="esci">Esci</button></div></header>
-<main id="main"><p class="wrap">Apro il portale…</p></main>
-<footer><div class="wrap">Adatta regole e materiali al tuo gruppo e controlla gli spazi. Emergenze: 112. <a id="pub" href="#">Sito pubblico</a></div></footer>
+<body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}">
+<header class="testata"><div class="wrap">
+<a class="logo" href="#/">Feli Jones</a>
+<button class="btn apri-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+<form id="cercaglobale" role="search"><input type="search" placeholder="Cerca un'attività" aria-label="Cerca un'attività"></form>
+<div id="utente" class="spingi" data-base="{{ '/' | relative_url }}"></div>
+</div></header>
+<div class="telaio"><nav id="menu" class="laterale" aria-label="Sezioni"></nav><main id="main"><p>Apro il portale…</p></main></div>
+<footer class="piede"><div class="wrap"><p class="fondo"><a href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a> · <a href="{{ '/faq/' | relative_url }}">Aiuto</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a> · Emergenze: 112</p></div></footer>
+<script>window.IMMAGINI=[{% for f in site.static_files %}{% if f.path contains '/assets/img/attivita/' %}{{ f.path | relative_url | jsonify }},{% endif %}{% endfor %}""];</script>
 <script src="{{ '/assets/chiave.js' | relative_url }}"></script>
+<script src="{{ '/assets/sito.js' | relative_url }}"></script>
 <script src="{{ '/assets/app.js' | relative_url }}"></script>
 </body>
 </html>

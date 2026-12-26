@@ -1,0 +1,15 @@
+- nome: Il portale
+  voci:
+    - {nome: Funzioni, url: /funzioni/, nota: "Registro, agenda, gruppi"}
+    - {nome: Cosa trovi, url: "/?pubblico#dentro", nota: Giochi e schede}
+    - {nome: Come si entra, url: "/?pubblico#come", nota: Tre passi}
+- nome: Prezzi
+  url: /prezzi/
+- nome: Risorse
+  voci:
+    - {nome: Blog, url: /blog/, nota: Idee e consigli}
+    - {nome: Domande frequenti, url: /faq/, nota: Risposte rapide}
+- nome: Chi siamo
+  voci:
+    - {nome: Il progetto, url: /chi-siamo/, nota: Perché Feli Jones}
+    - {nome: Contatti, url: /contatti/, nota: Scrivici}

@@ -1,0 +1,4 @@
+# Prezzi di proposta: cambiali qui. In "link" incolla un link di pagamento (es. Stripe Payment Link).
+- {nome: Singolo, prezzo: "4 €", periodo: al mese, per: Un educatore o animatore, link: "", voci: [Tutte le attività e le schede, Registro e agenda sul tuo dispositivo, Strumenti di gioco]}
+- {nome: Équipe, prezzo: "19 €", periodo: al mese, per: Fino a 10 persone, evidenza: true, link: "", voci: [Tutto il piano Singolo, Password per tutta l'équipe, Percorsi e guide condivisi]}
+- {nome: Organizzazione, prezzo: Su richiesta, periodo: "", per: Reti di oratori e cooperative, link: "", voci: [Più sedi, Contenuti su misura, Incontro di avvio]}

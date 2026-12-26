@@ -1,0 +1,2 @@
+{% assign cerca = '/assets/img/' | append: include.nome | append: '.' %}{% assign trovata = nil %}{% for f in site.static_files %}{% if f.path contains cerca %}{% assign trovata = f.path %}{% endif %}{% endfor %}
+<figure class="foto {{ include.classe }}">{% if trovata %}<img src="{{ trovata | relative_url }}" alt="{{ include.alt }}" loading="lazy">{% else %}<span class="segnaposto" aria-hidden="true"><em>{{ include.nome }}.jpg</em></span>{% endif %}</figure>
