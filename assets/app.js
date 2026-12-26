@@ -13,16 +13,16 @@ var $=function(i){return document.getElementById(i)};
 var luogo={d:"al chiuso",f:"all'aperto",o:"ovunque"};
 var TIPO={rompi:["chat","c1"],fuori:["run","c5"],dentro:["rain","c3"],lab:["scissors","c4"],grandi:["trophy","c6"],feste:["gift","c2"]};
 try{localStorage.removeItem("fj-openai")}catch(e){}
-var fav=store("fj-lista")||[],recenti=store("fj-recenti")||[],agenda=store("fj-agenda")||[],gruppi=store("fj-gruppi")||[],cartelle=store("fj-cartelle")||[],mie=store("fj-mieschede")||[];
+var arr=function(k){var v=store(k);return Array.isArray(v)?v:[]};
+var fav=arr("fj-lista"),recenti=arr("fj-recenti"),agenda=arr("fj-agenda"),gruppi=arr("fj-gruppi"),cartelle=arr("fj-cartelle"),mie=arr("fj-mieschede");
 var giornata=null,punti=[0,0],timer=null,resta=0,crono=null,vista="tabella",ordine=["title",1],cercato="",filtroTipo="",gsel=0,bozza={testo:"",titolo:""};
 var oggi=function(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 var mese=oggi().slice(0,7),giorno=oggi(),dapp=oggi();
 var ita=function(g){return new Date(g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})};
 var att=function(id){return D.attivita.find(function(a){return a.id===id})};
 var caso=function(l){return l[Math.floor(Math.random()*l.length)]};
-function foto(id){return fjFoto("attivita/"+id)}
 
-function poster(a){var t=TIPO[a.categoria];return '<a class="poster '+t[1]+'" href="#/a/'+a.id+'">'+(foto(a.id)?'<img src="'+foto(a.id)+'" alt="" loading="lazy">':ic(t[0],"filigrana"))+'<em>attivita/'+a.id+'.jpg</em>'+'<b>'+esc(a.title)+'</b><small>'+ic("smile")+a.eta_min+'–'+a.eta_max+' '+ic("timer")+a.durata+'′ '+ic(a.luogo==="d"?"home":a.luogo==="f"?"sun":"pin")+'</small></a>'}
+function poster(a){var t=TIPO[a.categoria];return '<a class="poster '+t[1]+'" href="#/a/'+a.id+'">'+fjImg("attivita/"+a.id)+'<b>'+esc(a.title)+'</b><small>'+ic("smile")+a.eta_min+'–'+a.eta_max+' '+ic("timer")+a.durata+'′ '+ic(a.luogo==="d"?"home":a.luogo==="f"?"sun":"pin")+'</small></a>'}
 function frecce(){return '<span class="frecce"><button data-gira="-1" aria-label="Indietro">'+ic("left")+'</button><button data-gira="1" aria-label="Avanti">'+ic("right")+'</button></span>'}
 function vetrina(icona,titolo,l){return l.length?'<section><div class="rh"><h2>'+ic(icona)+titolo+'</h2>'+frecce()+'</div><div class="vetrina">'+l.map(poster).join("")+'</div></section>':""}
 function griglia(l){return '<div class="griglia">'+l.map(poster).join("")+'</div>'}
@@ -69,7 +69,7 @@ gruppi:function(){var g=gruppi[gsel];
 attivita:function(){return testa("search","Cerca","c6")+'<p class="chips">'+[""].concat(Object.keys(D.categorie)).map(function(k){return '<button data-tipo="'+k+'" aria-pressed="'+(filtroTipo===k)+'" class="'+(k?TIPO[k][1]:"c7")+'">'+ic(k?TIPO[k][0]:"grid","gigante")+(k?D.categorie[k][0]:"Tutti")+'</button>'}).join("")+'</p><form id="filtri" class="filtri"><input name="q" type="search" placeholder="Gioco o materiale" aria-label="Cerca" value="'+esc(cercato)+'">'+sel("eta","Età",[["","tutte"]].concat(ETA))+sel("durata","Tempo",[["","tutto"],["15","15′"],["30","30′"],["60","1 ora"]])+sel("luogo","Spazio",[["","tutti"],["d","al chiuso"],["f","all'aperto"]])+'</form><p class="azioni"><strong id="quante"></strong><button class="btn" data-vista></button><button class="btn pieno" data-acaso>'+ic("dice")+'A caso</button></p><div id="ris"></div>'},
 a:function(id){var a=att(id);if(!a)return null;recenti=[id].concat(recenti.filter(function(x){return x!==id})).slice(0,8);store("fj-recenti",recenti);var t=TIPO[a.categoria];
   var simili=D.attivita.filter(function(x){return x.categoria===a.categoria&&x.id!==id});
-  return testa(t[0],esc(a.title),t[1])+(foto(id)?'<figure class="foto larga copertina"><img src="'+foto(id)+'" alt=""></figure>':"")+'<div class="riquadri">'+[["smile",a.eta_min+"–"+a.eta_max,"anni"],["timer",a.durata+"′","durata"],["pin",luogo[a.luogo],"dove"],["users",a.gruppo,"gruppo"]].map(function(q){return '<div class="dato">'+ic(q[0],"gigante")+'<b>'+esc(q[1])+'</b><small>'+q[2]+'</small></div>'}).join("")+'</div>'+
+  return testa(t[0],esc(a.title),t[1])+'<figure class="foto larga copertina">'+fjImg("attivita/"+id)+'</figure>'+'<div class="riquadri">'+[["smile",a.eta_min+"–"+a.eta_max,"anni"],["timer",a.durata+"′","durata"],["pin",luogo[a.luogo],"dove"],["users",a.gruppo,"gruppo"]].map(function(q){return '<div class="dato">'+ic(q[0],"gigante")+'<b>'+esc(q[1])+'</b><small>'+q[2]+'</small></div>'}).join("")+'</div>'+
   '<p class="azioni"><button class="btn" data-fav="'+id+'" aria-pressed="'+fav.includes(id)+'">'+ic("heart")+(fav.includes(id)?"Salvato":"Salva")+'</button><button class="btn" data-stampa>'+ic("print")+'Stampa</button><button class="btn pieno" data-timer="'+a.durata+'">'+ic("play")+'Timer</button></p>'+
   '<div class="due-pari"><div class="pannello bianco"><h2>'+ic("list")+'Come si fa</h2><ol class="passi">'+a.passi.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ol></div><div><div class="pannello bianco"><h2>'+ic("scissors")+'Materiali</h2><p>'+esc(a.materiali)+'</p>'+(a.variante?'<h2>'+ic("bulb")+'Variante</h2><p>'+esc(a.variante)+'</p>':"")+'</div>'+
   '<form id="metti" data-id="'+id+'" class="modulo pannello bianco"><h2>'+ic("cal")+'In agenda</h2><label>Giorno<input type="date" name="data" value="'+oggi()+'" required></label>'+sel("gruppo","Gruppo",nomiGruppi())+'<button class="btn pieno">'+ic("plus")+'Aggiungi</button><span role="status" class="esito"></span></form>'+

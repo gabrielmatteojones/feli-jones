@@ -7,7 +7,7 @@
 
 Accesso con un tocco o con la password `demo-feli-jones`. Chiunque può entrare: non mettere dati veri. Il box IA non è collegato a ChatGPT.
 
-Le immagini `.svg` in `assets/img` sono illustrazioni provvisorie: un file `.jpg`, `.png` o `.webp` con lo stesso nome le sostituisce.
+Le foto mancanti si vedono come riquadri "Immagine mancante" con il nome del file: vedi IMMAGINI.md.
 
 ## Cose da compilare
 - Immagini: [IMMAGINI.md](IMMAGINI.md)

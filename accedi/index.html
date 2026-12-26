@@ -9,7 +9,7 @@ title: Accedi
 <p id="msg" role="alert"></p></div>
 {% include img.html nome="accedi" alt="" %}
 </main>
-<script src="{{ '/assets/chiave.js' | relative_url }}"></script>
+<script src="{{ '/assets/chiave.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 var app="{{ '/app/' | relative_url }}",enc="{{ '/assets/contenuti.enc.json' | relative_url }}";
 try{if(localStorage.getItem("fj-chiave"))location.replace(app)}catch(e){}

@@ -6,7 +6,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Feli Jones · Portale</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}">
 {% include sprite.html %}
@@ -19,9 +19,16 @@
 </div></header>
 <div class="telaio"><nav id="menu" class="laterale" aria-label="Sezioni"></nav><main id="main"><p>Apro il portale…</p></main></div>
 <footer class="piede"><div class="wrap"><p class="fondo"><a href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a> · <a href="{{ '/faq/' | relative_url }}">Aiuto</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p></div></footer>
+<script>
+// Se qualcosa va storto, non restare fermi sulla scritta di attesa.
+(function(){function aiuto(){var m=document.getElementById("main");if(!m||m.textContent.indexOf("Apro il portale")<0)return;
+m.innerHTML='<h2>Il portale non si è aperto</h2><p class="azioni"><button class="btn pieno" id="riprova">Ricarica</button> <a class="btn" href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a></p>';
+document.getElementById("riprova").onclick=function(){location.reload()}}
+addEventListener("error",aiuto);addEventListener("unhandledrejection",aiuto);setTimeout(aiuto,10000)})();
+</script>
 {% include elenco-foto.html %}
-<script src="{{ '/assets/chiave.js' | relative_url }}"></script>
-<script src="{{ '/assets/sito.js' | relative_url }}"></script>
-<script src="{{ '/assets/app.js' | relative_url }}"></script>
+<script src="{{ '/assets/chiave.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/sito.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

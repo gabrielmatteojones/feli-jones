@@ -1,7 +1,7 @@
 # Immagini da caricare
 
 Usa il nome indicato (vanno bene .jpg, .png o .webp, tutto in minuscolo).
-Per vedere sul sito dove va ogni foto, aggiungi `?segnaposto` in fondo all'indirizzo di una pagina.
+Sul sito, ogni foto non ancora caricata appare come riquadro "Immagine mancante" con il nome del file da usare.
 
 Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di minori riconoscibili senza il consenso scritto dei genitori.
 
@@ -20,6 +20,8 @@ Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di min
 | funzione-registro | 1200×900 | Funzioni: registro |
 | funzione-gruppi | 1200×900 | Funzioni: gruppi |
 | funzione-strumenti | 1200×900 | Funzioni: strumenti |
+| funzione-cartelle | 1200×900 | Funzioni |
+| funzione-ia | 1200×900 | Funzioni |
 
 ## Blog ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/blog))
 
@@ -85,3 +87,33 @@ Misure: 1200×900.
 | indovina-chi-porta-il-dono | Indovina chi porta il dono |
 | gran-ballo-delle-statue | Gran ballo delle statue |
 | il-calendario-dei-desideri | Il calendario dei desideri |
+
+## Menu a tendina (carica in `assets/img/menu`)
+
+Misure: 1200×900.
+
+| File |
+|---|
+| book |
+| bulb |
+| cal |
+| card |
+| dice |
+| file |
+| flag |
+| folder |
+| globe |
+| grid |
+| heart |
+| help |
+| home |
+| key |
+| mail |
+| out |
+| route |
+| search |
+| shield |
+| smile |
+| user |
+| users |
+| wand |
