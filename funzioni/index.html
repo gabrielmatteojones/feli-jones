@@ -2,7 +2,7 @@
 layout: page
 icona: grid
 title: Funzioni
-sommario: Il registro elettronico di chi anima.
+sommario: Tutto quello che serve a chi anima.
 ---
-{% assign f = "cerca|search|c3|Cerca|Filtri,Tabella o schede,Ordinamento;agenda|cal|c1|Agenda e registro|Calendario,Fatta o no,Note;cartelle|folder|c2|Cartelle|Raccolte pronte,Le tue,Un tocco per aggiungere;gruppi|users|c4|Gruppi|Appello,Date,Stampa;ia|wand|c6|Box IA (demo)|Scegli il tipo,Modifica,Salva e stampa;strumenti|dice|c5|Strumenti|Timer,Dado,Squadre,Segnapunti" | split: ";" %}
+{% assign f = "cerca|search|c3|Cerca|Filtri,Tabella o schede,Ordinamento;agenda|cal|c1|Agenda e diario|Calendario,Fatta o no,Note;cartelle|folder|c2|Cartelle|Raccolte pronte,Le tue,Un tocco per aggiungere;gruppi|users|c4|Gruppi|Senza nomi,Presenze,Stampa;pdf|print|c1|Crea PDF|Cinque temi,Illustrazioni,Scarica;ia|wand|c6|Box IA (demo)|Scegli il tipo,Modifica,Salva e stampa;strumenti|dice|c5|Strumenti|Timer,Dado,Squadre,Segnapunti" | split: ";" %}
 {% for r in f %}{% assign x = r | split: "|" %}{% assign n = x[1] %}{% assign t = x[3] %}<section class="due riga" id="{{ x[0] }}"><div class="pannello {{ x[2] }}">{% include ic.html n=n c="gigante" %}<h2>{{ t }}</h2><p class="pillole">{% assign l = x[4] | split: "," %}{% for v in l %}<span>{% include ic.html n="check" %}{{ v }}</span>{% endfor %}</p></div>{% assign foto = "funzione-" | append: x[0] %}{% include img.html nome=foto alt=t %}</section>{% endfor %}

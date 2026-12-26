@@ -171,3 +171,8 @@ td input:not([type=checkbox]){min-width:150px;width:100%}
 .mega-griglia .foto{min-height:110px}.mega-griglia .manca{border-radius:0}
 @media(max-width:700px){.vetrina>.poster:not(:first-child) .manca b,.vetrina>.poster:not(:first-child) .manca .ic{display:none}.vetrina>.poster:not(:first-child) .manca em{font-size:9px}}
 .griglia>.poster{min-height:280px}.poster>.manca{height:50%}.vetrina>.poster>.sfondo:has(.manca){height:50%}
+.temi input{position:absolute;opacity:0}.temi label{display:grid;justify-items:center;gap:6px;border:4px solid transparent;border-radius:16px;padding:12px 4px;cursor:pointer;width:auto;font-size:14px}
+.temi label:has(:checked){border-color:var(--butter);box-shadow:0 0 0 2px var(--fg)}.temi label:has(:focus-visible){outline:3px solid #d9432b}.temi{width:100%}
+.modulo label.riga-check{display:flex;gap:8px;align-items:center}
+.anteprima-pdf{display:grid;gap:12px}.anteprima-pdf canvas{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 18px #0004}
+.modulo label textarea,.modulo label input{font-weight:400}

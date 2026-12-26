@@ -2,9 +2,10 @@
   icona: grid
   voci:
     - {nome: Funzioni, url: /funzioni/, icona: grid, nota: Tutto quello che fa, colore: c1}
-    - {nome: Agenda e registro, url: "/funzioni/#agenda", icona: cal, nota: Programmi e diario, colore: c2}
+    - {nome: Agenda e diario, url: "/funzioni/#agenda", icona: cal, nota: Programmi e annoti, colore: c2}
     - {nome: Cartelle di giochi, url: "/funzioni/#cartelle", icona: folder, nota: Raccolte pronte, colore: c3}
     - {nome: Box IA, url: "/funzioni/#ia", icona: wand, nota: Demo, colore: c4}
+    - {nome: Crea PDF, url: "/funzioni/#pdf", icona: print, nota: Schede decorate, colore: c1}
     - {nome: Strumenti, url: "/funzioni/#strumenti", icona: dice, nota: "Timer, dado, squadre", colore: c5}
     - {nome: Accedi, url: /accedi/, icona: key, nota: Entra, colore: c6}
 - nome: Piani

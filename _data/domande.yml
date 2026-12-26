@@ -1,6 +1,6 @@
 - {i: users, c: c1, d: Per chi è?, r: "Oratori, centri estivi, doposcuola, ludoteche e associazioni."}
 - {i: key, c: c2, d: La password?, r: "In questa demo basta premere Entra nella demo."}
-- {i: shield, c: c3, d: Chi vede il registro?, r: "Solo tu: agenda, registro e gruppi restano sul tuo dispositivo."}
+- {i: shield, c: c3, d: Chi vede il diario?, r: "Solo tu: agenda, diario e gruppi restano sul tuo dispositivo. I nomi dei ragazzi non si inseriscono."}
 - {i: download, c: c4, d: Cambio telefono?, r: Scarica il backup dal Profilo e ricaricalo sul nuovo.}
 - {i: card, c: c5, d: Posso pagare online?, r: Non ancora.}
 - {i: wand, c: c6, d: Come funziona l'IA?, r: "Per ora è una demo con testi già pronti. ChatGPT sarà collegato più avanti."}

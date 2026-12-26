@@ -17,9 +17,9 @@ Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di min
 | chi-siamo | 1200×900 | Chi siamo |
 | funzione-cerca | 1200×900 | Funzioni: cerca |
 | funzione-agenda | 1200×900 | Funzioni: agenda |
-| funzione-registro | 1200×900 | Funzioni: registro |
 | funzione-gruppi | 1200×900 | Funzioni: gruppi |
 | funzione-strumenti | 1200×900 | Funzioni: strumenti |
+| funzione-pdf | 1200×900 | Funzioni |
 | funzione-cartelle | 1200×900 | Funzioni |
 | funzione-ia | 1200×900 | Funzioni |
 
@@ -117,3 +117,4 @@ Misure: 1200×900.
 | user |
 | users |
 | wand |
+| print |
