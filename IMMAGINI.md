@@ -67,3 +67,21 @@ Misure: 1200×900.
 | storia-a-catena | Storia a catena |
 | tombola-mimata | Tombola mimata |
 | un-due-tre-stella | Un, due, tre, stella |
+| nome-e-gesto | Nome e gesto |
+| in-fila-senza-parlare | In fila senza parlare |
+| guardie-e-ladri | Guardie e ladri |
+| scalpo | Scalpo |
+| staffetta-a-tre-gambe | Staffetta a tre gambe |
+| indovina-il-suono | Indovina il suono |
+| il-tabu-fatto-in-casa | Il tabù fatto in casa |
+| torre-di-bicchieri | Torre di bicchieri |
+| aeroplani-di-carta | Aeroplani di carta |
+| maschere-di-cartone | Maschere di cartone |
+| orto-in-bicchiere | Orto in bicchiere |
+| strumenti-riciclati | Strumenti riciclati |
+| caccia-fotografica | Caccia fotografica |
+| il-grande-processo | Il grande processo |
+| staffetta-delle-stazioni | Staffetta delle stazioni |
+| indovina-chi-porta-il-dono | Indovina chi porta il dono |
+| gran-ballo-delle-statue | Gran ballo delle statue |
+| il-calendario-dei-desideri | Il calendario dei desideri |

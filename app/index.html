@@ -9,14 +9,16 @@
 <link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}">
 </head>
 <body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}">
+{% include sprite.html %}
 <header class="testata"><div class="wrap">
 <a class="logo" href="#/">Feli Jones</a>
-<button class="btn apri-menu" aria-expanded="false" aria-controls="menu">Menu</button>
-<form id="cercaglobale" role="search"><input type="search" placeholder="Cerca un'attività" aria-label="Cerca un'attività"></form>
+<button class="apri-menu" aria-expanded="false" aria-controls="menu" aria-label="Menu">{% include ic.html n="menu" %}</button>
+<div class="tendina"><button aria-expanded="false">{% include ic.html n="grid" %}<span class="largo-solo">Sezioni</span>{% include ic.html n="down" %}</button><div class="mega"><div class="mega-griglia" id="tutto"></div></div></div>
+<form id="cercaglobale" role="search">{% include ic.html n="search" %}<input type="search" placeholder="Cerca" aria-label="Cerca un'attività"></form>
 <div id="utente" class="spingi" data-base="{{ '/' | relative_url }}"></div>
 </div></header>
 <div class="telaio"><nav id="menu" class="laterale" aria-label="Sezioni"></nav><main id="main"><p>Apro il portale…</p></main></div>
-<footer class="piede"><div class="wrap"><p class="fondo"><a href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a> · <a href="{{ '/faq/' | relative_url }}">Aiuto</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a> · Emergenze: 112</p></div></footer>
+<footer class="piede"><div class="wrap"><p class="fondo"><a href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a> · <a href="{{ '/faq/' | relative_url }}">Aiuto</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p></div></footer>
 <script>window.IMMAGINI=[{% for f in site.static_files %}{% if f.path contains '/assets/img/attivita/' %}{{ f.path | relative_url | jsonify }},{% endif %}{% endfor %}""];</script>
 <script src="{{ '/assets/chiave.js' | relative_url }}"></script>
 <script src="{{ '/assets/sito.js' | relative_url }}"></script>

@@ -1,7 +1,8 @@
 ---
 layout: page
+icona: card
 title: Piani
 sommario: Scegli in base a quante persone lo usano.
 ---
-<div class="griglia tre">{% for p in site.data.piani %}<div class="piano{% if p.evidenza %} evidenza{% endif %}"><h2>{{ p.nome }}</h2><p>{{ p.per }}</p><p class="prezzo">{{ p.prezzo }} <small>{{ p.periodo }}</small></p><ul>{% for v in p.voci %}<li>{{ v }}</li>{% endfor %}</ul>{% if p.link != "" %}<a class="btn pieno" href="{{ p.link }}">Scegli {{ p.nome }}</a>{% else %}<a class="btn" href="{{ '/contatti/' | relative_url }}">Chiedi informazioni</a>{% endif %}</div>{% endfor %}</div>
+<div class="griglia tre">{% for p in site.data.piani %}<div class="piano{% if p.evidenza %} evidenza{% endif %}">{% assign i = "user" %}{% if forloop.index == 2 %}{% assign i = "users" %}{% elsif forloop.index == 3 %}{% assign i = "globe" %}{% endif %}{% include ic.html n=i c="gigante" %}<h2>{{ p.nome }}</h2><p>{{ p.per }}</p><p class="prezzo">{{ p.prezzo }} <small>{{ p.periodo }}</small></p><ul>{% for v in p.voci %}<li>{% include ic.html n="check" %}{{ v }}</li>{% endfor %}</ul>{% if p.link != "" %}<a class="btn pieno" href="{{ p.link }}">Scegli {{ p.nome }}</a>{% else %}<a class="btn" href="{{ '/contatti/' | relative_url }}">Chiedi informazioni</a>{% endif %}</div>{% endfor %}</div>
 <p><strong>I pagamenti online non sono ancora attivi.</strong> I prezzi sono una proposta e possono cambiare.</p>

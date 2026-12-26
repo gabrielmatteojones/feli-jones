@@ -9,6 +9,7 @@
 {% if page.redirect_membri %}<script>try{if(localStorage.getItem("fj-chiave")&&location.search.indexOf("pubblico")<0&&location.search.indexOf("segnaposto")<0)location.replace("{{ '/app/' | relative_url }}")}catch(e){}</script>{% endif %}
 </head>
 <body>
+{% include sprite.html %}
 {% include header.html %}
 {{ content }}
 {% include footer.html %}

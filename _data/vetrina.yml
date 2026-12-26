@@ -1,0 +1,8 @@
+- {id: mimo-a-squadre, nome: "Mimo a squadre", cat: dentro, eta: "6–14", min: 25}
+- {id: bandiera-genovese, nome: "Bandiera genovese", cat: fuori, eta: "7–14", min: 30}
+- {id: slime-di-amido, nome: "Slime di amido", cat: lab, eta: "5–10", min: 30}
+- {id: caccia-al-tesoro-a-indizi, nome: "Caccia al tesoro a indizi", cat: grandi, eta: "7–14", min: 60}
+- {id: lupus-in-fabula, nome: "Lupus in fabula", cat: dentro, eta: "11–14", min: 40}
+- {id: lanterne-di-carta, nome: "Lanterne di carta", cat: lab, eta: "5–11", min: 45}
+- {id: staffetta-dell-acqua, nome: "Staffetta dell'acqua", cat: fuori, eta: "6–14", min: 20}
+- {id: la-calza-della-befana, nome: "La calza della Befana", cat: feste, eta: "4–9", min: 45}

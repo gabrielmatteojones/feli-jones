@@ -1,5 +1,6 @@
 ---
 layout: default
 ---
-<div class="testa"><div class="wrap"><h1>{{ page.title }}</h1>{% if page.sommario %}<p class="lead">{{ page.sommario }}</p>{% endif %}</div></div>
+<div class="testa"><div class="wrap"><div><h1>{{ page.title }}</h1>{% if page.sommario %}<p class="lead">{{ page.sommario }}</p>{% endif %}</div>{% include ic.html n=page.icona c="enorme" %}</div></div>
 <main class="wrap corpo">{{ content }}</main>
+<div class="wrap"><div class="richiamo">{% include ic.html n="key" c="grande" %}<h2>Entra nel portale</h2><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">Accedi</a><a class="btn" href="{{ '/prezzi/' | relative_url }}">Piani</a></div></div>

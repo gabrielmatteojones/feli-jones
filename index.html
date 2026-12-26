@@ -4,27 +4,31 @@ redirect_membri: true
 ---
 <div class="hero"><div class="wrap due">
 <div><h1>Domani cosa gli faccio fare?</h1>
-<p class="lead">Il registro dell'animatore: cerchi l'attività, la metti in agenda, fai l'appello e tieni il diario del gruppo.</p>
-<p class="azioni"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">Entra nel portale</a><a class="btn" href="{{ '/funzioni/' | relative_url }}">Guarda le funzioni</a></p></div>
-{% include img.html nome="hero" classe="quadra" alt="Un gruppo che gioca" %}
+<p class="lead">Il registro dell'animatore: giochi, agenda, gruppi.</p>
+<p class="azioni"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">{% include ic.html n="play" %}Entra</a><a class="btn" href="{{ '/funzioni/' | relative_url }}">{% include ic.html n="grid" %}Funzioni</a></p>
+<div class="contatori"><span><b>{{ site.data.numeri.attivita }}</b>giochi</span><span><b>{{ site.data.numeri.cartelle }}</b>cartelle</span><span><b>{{ site.data.numeri.schede }}</b>schede</span><span><b>{{ site.data.numeri.percorsi }}</b>percorsi</span></div></div>
+<div class="collage">{% include img.html nome="hero" alt="Un gruppo che gioca" %}<i class="c1">{% include ic.html n="run" c="gigante" %}</i><i class="c2">{% include ic.html n="scissors" c="gigante" %}</i><i class="c4">{% include ic.html n="trophy" c="gigante" %}</i></div>
 </div></div>
 <main>
-<section class="wrap" id="dentro"><h2>Cosa trovi dentro</h2><div class="griglia">
-<a class="blocco c1" href="{{ '/funzioni/#cerca' | relative_url }}"><h3>31 attività</h3>Cercabili per età, tempo, spazio e tipo.</a>
-<a class="blocco c2" href="{{ '/funzioni/#agenda' | relative_url }}"><h3>Agenda e registro</h3>Programmi il mese e annoti com'è andata.</a>
-<a class="blocco c3" href="{{ '/funzioni/#gruppi' | relative_url }}"><h3>Gruppi e appello</h3>Presenze giorno per giorno.</a>
-<a class="blocco c4" href="{{ '/funzioni/#strumenti' | relative_url }}"><h3>Schede e strumenti</h3>Stampa, timer, squadre, punteggi.</a>
+<div class="wrap categorie">{% assign cats = "c1|chat|Rompighiaccio,c5|run|Si corre,c3|rain|Pioggia,c4|scissors|Laboratori,c6|trophy|Grandi giochi,c2|gift|Feste" | split: "," %}{% for c in cats %}{% assign x = c | split: "|" %}<a class="{{ x[0] }}" href="{{ '/accedi/' | relative_url }}">{% assign n = x[1] %}{% include ic.html n=n c="gigante" %}{{ x[2] }}</a>{% endfor %}</div>
+<section class="wrap"><div class="rh"><h2>In vetrina</h2><span class="frecce"><button data-gira="-1" aria-label="Indietro">{% include ic.html n="left" %}</button><button data-gira="1" aria-label="Avanti">{% include ic.html n="right" %}</button></span></div>
+<div class="vetrina">{% for v in site.data.vetrina %}{% assign col = "c3" %}{% assign ico = "rain" %}{% case v.cat %}{% when "fuori" %}{% assign col = "c5" %}{% assign ico = "run" %}{% when "lab" %}{% assign col = "c4" %}{% assign ico = "scissors" %}{% when "grandi" %}{% assign col = "c6" %}{% assign ico = "trophy" %}{% when "feste" %}{% assign col = "c2" %}{% assign ico = "gift" %}{% endcase %}<a class="poster {{ col }}" href="{{ '/accedi/' | relative_url }}">{% assign n = "attivita/" | append: v.id %}{% include img.html nome=n classe="sfondo" alt="" %}{% include ic.html n=ico c="filigrana" %}<b>{{ v.nome }}</b><small>{% include ic.html n="smile" %}{{ v.eta }} {% include ic.html n="timer" %}{{ v.min }}′</small></a>{% endfor %}</div></section>
+<section class="wrap" id="dentro"><h2>Tutto in un portale</h2><div class="bento">
+<a class="c3 largo" href="{{ '/funzioni/#agenda' | relative_url }}">{% include ic.html n="cal" c="gigante" %}<b>Agenda e registro</b><span class="finto-cal"><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span></a>
+<a class="c1" href="{{ '/funzioni/#ia' | relative_url }}">{% include ic.html n="wand" c="gigante" %}<b>Schede con ChatGPT</b></a>
+<a class="c2" href="{{ '/funzioni/#cartelle' | relative_url }}">{% include ic.html n="folder" c="gigante" %}<b>Cartelle</b></a>
+<a class="c4" href="{{ '/funzioni/#gruppi' | relative_url }}">{% include ic.html n="users" c="gigante" %}<b>Appello</b></a>
+<a class="c5" href="{{ '/funzioni/#strumenti' | relative_url }}">{% include ic.html n="dice" c="gigante" %}<b>Dado e timer</b></a>
+<a class="c6 largo" href="{{ '/funzioni/#cerca' | relative_url }}">{% include ic.html n="search" c="gigante" %}<b>Cerca per età, tempo e spazio</b></a>
 </div></section>
-<section class="wrap"><h2>Pensato per</h2><div class="griglia tre">
-<div>{% include img.html nome="oratori" alt="Oratorio" %}<h3>Oratori</h3><p>Domeniche e campi estivi.</p></div>
-<div>{% include img.html nome="centri-estivi" alt="Centro estivo" %}<h3>Centri estivi</h3><p>Settimane intere già scalettate.</p></div>
-<div>{% include img.html nome="doposcuola" alt="Doposcuola" %}<h3>Doposcuola</h3><p>Attività brevi per il pomeriggio.</p></div>
+<section class="wrap"><h2>Per chi è</h2><div class="griglia tre">
+<div class="scheda-foto">{% include img.html nome="oratori" alt="Oratorio" %}<h3>{% include ic.html n="home" %}Oratori</h3></div>
+<div class="scheda-foto">{% include img.html nome="centri-estivi" alt="Centro estivo" %}<h3>{% include ic.html n="sun" %}Centri estivi</h3></div>
+<div class="scheda-foto">{% include img.html nome="doposcuola" alt="Doposcuola" %}<h3>{% include ic.html n="book" %}Doposcuola</h3></div>
 </div></section>
-<section class="wrap" id="come"><h2>Come si entra</h2><ol class="numeri">
-<li><b>Ricevi la password</b>Te la dà il responsabile della tua équipe.</li>
-<li><b>Accedi una volta</b>Su quel dispositivo resti dentro.</li>
-<li><b>Organizza</b>Crea il gruppo e metti la prima attività in agenda.</li>
-</ol></section>
-<section class="wrap"><h2>Dal blog</h2><div class="griglia tre">{% for p in site.posts limit: 3 %}{% include anteprima.html p=p %}{% endfor %}</div></section>
-<section class="wrap"><div class="richiamo"><h2>Porta Feli Jones nella tua équipe</h2><a class="btn pieno" href="{{ '/prezzi/' | relative_url }}">Vedi i piani</a></div></section>
+<section class="wrap" id="come"><h2>Come si entra</h2><div class="griglia tre">
+<div class="passo c2">{% include ic.html n="key" c="gigante" %}<b>1. Password</b></div><div class="passo c4">{% include ic.html n="user" c="gigante" %}<b>2. Il tuo nome</b></div><div class="passo c5">{% include ic.html n="play" c="gigante" %}<b>3. Si gioca</b></div></div></section>
+<section class="wrap"><h2>Domande</h2>{% include domande.html %}</section>
+<section class="wrap"><h2>Dal blog</h2><div class="vetrina">{% for p in site.posts %}{% include anteprima.html p=p %}{% endfor %}</div></section>
+<section class="wrap"><div class="richiamo">{% include ic.html n="users" c="grande" %}<h2>Per tutta l'équipe</h2><a class="btn pieno" href="{{ '/prezzi/' | relative_url }}">Vedi i piani</a></div></section>
 </main>

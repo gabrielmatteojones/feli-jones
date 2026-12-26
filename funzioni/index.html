@@ -1,8 +1,8 @@
 ---
 layout: page
+icona: grid
 title: Funzioni
-sommario: Come un registro elettronico, fatto per chi anima.
+sommario: Il registro elettronico di chi anima.
 ---
-{% assign f = "cerca|Cerca attività|Un elenco da filtrare e ordinare per titolo, tipo, età e durata, in tabella o a schede.;agenda|Agenda|Il calendario del mese: scegli il giorno e programma le attività.;registro|Registro|Per ogni attività annoti se è stata fatta e com'è andata.;gruppi|Gruppi e appello|Elenchi con i soli nomi di battesimo e presenze per data.;strumenti|Schede e strumenti|Schede da stampare, timer, squadre a sorte e segnapunti." | split: ";" %}
-{% for r in f %}{% assign x = r | split: "|" %}<section class="due riga" id="{{ x[0] }}"><div><h2>{{ x[1] }}</h2><p class="lead">{{ x[2] }}</p></div>{% assign n = "funzione-" | append: x[0] %}{% assign t = x[1] %}{% include img.html nome=n alt=t %}</section>{% endfor %}
-<p>Agenda, registro e gruppi si salvano sul dispositivo che usi. Dal profilo puoi scaricare un backup e ricaricarlo altrove.</p>
+{% assign f = "cerca|search|c3|Cerca|Filtri,Tabella o schede,Ordinamento;agenda|cal|c1|Agenda e registro|Calendario,Fatta o no,Note;cartelle|folder|c2|Cartelle|Raccolte pronte,Le tue,Un tocco per aggiungere;gruppi|users|c4|Gruppi|Appello,Date,Stampa;ia|wand|c6|Schede con IA|ChatGPT,Modifica,Salva e stampa;strumenti|dice|c5|Strumenti|Timer,Dado,Squadre,Segnapunti" | split: ";" %}
+{% for r in f %}{% assign x = r | split: "|" %}{% assign n = x[1] %}{% assign t = x[3] %}<section class="due riga" id="{{ x[0] }}"><div class="pannello {{ x[2] }}">{% include ic.html n=n c="gigante" %}<h2>{{ t }}</h2><p class="pillole">{% assign l = x[4] | split: "," %}{% for v in l %}<span>{% include ic.html n="check" %}{{ v }}</span>{% endfor %}</p></div>{% assign foto = "funzione-" | append: x[0] %}{% include img.html nome=foto alt=t %}</section>{% endfor %}
