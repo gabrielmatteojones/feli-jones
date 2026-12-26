@@ -12,16 +12,17 @@ var store=function(k,v){try{if(v===undefined)return JSON.parse(localStorage.getI
 var $=function(i){return document.getElementById(i)};
 var luogo={d:"al chiuso",f:"all'aperto",o:"ovunque"};
 var TIPO={rompi:["chat","c1"],fuori:["run","c5"],dentro:["rain","c3"],lab:["scissors","c4"],grandi:["trophy","c6"],feste:["gift","c2"]};
+try{localStorage.removeItem("fj-openai")}catch(e){}
 var fav=store("fj-lista")||[],recenti=store("fj-recenti")||[],agenda=store("fj-agenda")||[],gruppi=store("fj-gruppi")||[],cartelle=store("fj-cartelle")||[],mie=store("fj-mieschede")||[];
-var giornata=null,punti=[0,0],timer=null,resta=0,crono=null,vista="tabella",ordine=["title",1],cercato="",filtroTipo="",gsel=0,bozza={testo:"",titolo:""},modelli=[];
+var giornata=null,punti=[0,0],timer=null,resta=0,crono=null,vista="tabella",ordine=["title",1],cercato="",filtroTipo="",gsel=0,bozza={testo:"",titolo:""};
 var oggi=function(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 var mese=oggi().slice(0,7),giorno=oggi(),dapp=oggi();
 var ita=function(g){return new Date(g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})};
 var att=function(id){return D.attivita.find(function(a){return a.id===id})};
 var caso=function(l){return l[Math.floor(Math.random()*l.length)]};
-function foto(id){return (window.IMMAGINI||[]).find(function(p){return p.split("/").pop().replace(/\.[^.]+$/,"")===id})}
+function foto(id){return fjFoto("attivita/"+id)}
 
-function poster(a){var t=TIPO[a.categoria];return '<a class="poster '+t[1]+'" href="#/a/'+a.id+'">'+(foto(a.id)?'<img src="'+foto(a.id)+'" alt="" loading="lazy">':'<em>attivita/'+a.id+'.jpg</em>')+ic(t[0],"filigrana")+'<b>'+esc(a.title)+'</b><small>'+ic("smile")+a.eta_min+'–'+a.eta_max+' '+ic("timer")+a.durata+'′ '+ic(a.luogo==="d"?"home":a.luogo==="f"?"sun":"pin")+'</small></a>'}
+function poster(a){var t=TIPO[a.categoria];return '<a class="poster '+t[1]+'" href="#/a/'+a.id+'">'+(foto(a.id)?'<img src="'+foto(a.id)+'" alt="" loading="lazy">':ic(t[0],"filigrana"))+'<em>attivita/'+a.id+'.jpg</em>'+'<b>'+esc(a.title)+'</b><small>'+ic("smile")+a.eta_min+'–'+a.eta_max+' '+ic("timer")+a.durata+'′ '+ic(a.luogo==="d"?"home":a.luogo==="f"?"sun":"pin")+'</small></a>'}
 function frecce(){return '<span class="frecce"><button data-gira="-1" aria-label="Indietro">'+ic("left")+'</button><button data-gira="1" aria-label="Avanti">'+ic("right")+'</button></span>'}
 function vetrina(icona,titolo,l){return l.length?'<section><div class="rh"><h2>'+ic(icona)+titolo+'</h2>'+frecce()+'</div><div class="vetrina">'+l.map(poster).join("")+'</div></section>':""}
 function griglia(l){return '<div class="griglia">'+l.map(poster).join("")+'</div>'}
@@ -43,7 +44,7 @@ function folder(c,i){return '<a class="cartella c'+(i%6+1)+'" href="#/cartelle/'
 
 var SEZ=[["Il mio lavoro",[["","home","Bacheca","c1"],["agenda","cal","Agenda","c3"],["registro","book","Registro","c5"],["gruppi","users","Gruppi","c4"]]],
  ["Giochi",[["attivita","search","Cerca","c6"],["cartelle","folder","Cartelle","c2"],["giornata","route","Giornata","c1"],["percorsi","flag","Percorsi","c3"],["lista","heart","Preferiti","c4"]]],
- ["Crea",[["ia","wand","Schede IA","c6"],["schede","file","Schede","c2"],["strumenti","dice","Strumenti","c5"],["guide","bulb","Guide","c1"]]]];
+ ["Crea",[["ia","wand","Box IA","c6"],["schede","file","Schede","c2"],["strumenti","dice","Strumenti","c5"],["guide","bulb","Guide","c1"]]]];
 
 var viste={
 "":function(){var t=oggi(),nome=store("fj-nome")||"",fatte=agenda.filter(function(v){return v.fatta});
@@ -68,7 +69,7 @@ gruppi:function(){var g=gruppi[gsel];
 attivita:function(){return testa("search","Cerca","c6")+'<p class="chips">'+[""].concat(Object.keys(D.categorie)).map(function(k){return '<button data-tipo="'+k+'" aria-pressed="'+(filtroTipo===k)+'" class="'+(k?TIPO[k][1]:"c7")+'">'+ic(k?TIPO[k][0]:"grid","gigante")+(k?D.categorie[k][0]:"Tutti")+'</button>'}).join("")+'</p><form id="filtri" class="filtri"><input name="q" type="search" placeholder="Gioco o materiale" aria-label="Cerca" value="'+esc(cercato)+'">'+sel("eta","Età",[["","tutte"]].concat(ETA))+sel("durata","Tempo",[["","tutto"],["15","15′"],["30","30′"],["60","1 ora"]])+sel("luogo","Spazio",[["","tutti"],["d","al chiuso"],["f","all'aperto"]])+'</form><p class="azioni"><strong id="quante"></strong><button class="btn" data-vista></button><button class="btn pieno" data-acaso>'+ic("dice")+'A caso</button></p><div id="ris"></div>'},
 a:function(id){var a=att(id);if(!a)return null;recenti=[id].concat(recenti.filter(function(x){return x!==id})).slice(0,8);store("fj-recenti",recenti);var t=TIPO[a.categoria];
   var simili=D.attivita.filter(function(x){return x.categoria===a.categoria&&x.id!==id});
-  return testa(t[0],esc(a.title),t[1])+'<div class="riquadri">'+[["smile",a.eta_min+"–"+a.eta_max,"anni"],["timer",a.durata+"′","durata"],["pin",luogo[a.luogo],"dove"],["users",a.gruppo,"gruppo"]].map(function(q){return '<div class="dato">'+ic(q[0],"gigante")+'<b>'+esc(q[1])+'</b><small>'+q[2]+'</small></div>'}).join("")+'</div>'+
+  return testa(t[0],esc(a.title),t[1])+(foto(id)?'<figure class="foto larga copertina"><img src="'+foto(id)+'" alt=""></figure>':"")+'<div class="riquadri">'+[["smile",a.eta_min+"–"+a.eta_max,"anni"],["timer",a.durata+"′","durata"],["pin",luogo[a.luogo],"dove"],["users",a.gruppo,"gruppo"]].map(function(q){return '<div class="dato">'+ic(q[0],"gigante")+'<b>'+esc(q[1])+'</b><small>'+q[2]+'</small></div>'}).join("")+'</div>'+
   '<p class="azioni"><button class="btn" data-fav="'+id+'" aria-pressed="'+fav.includes(id)+'">'+ic("heart")+(fav.includes(id)?"Salvato":"Salva")+'</button><button class="btn" data-stampa>'+ic("print")+'Stampa</button><button class="btn pieno" data-timer="'+a.durata+'">'+ic("play")+'Timer</button></p>'+
   '<div class="due-pari"><div class="pannello bianco"><h2>'+ic("list")+'Come si fa</h2><ol class="passi">'+a.passi.map(function(p){return "<li>"+esc(p)+"</li>"}).join("")+'</ol></div><div><div class="pannello bianco"><h2>'+ic("scissors")+'Materiali</h2><p>'+esc(a.materiali)+'</p>'+(a.variante?'<h2>'+ic("bulb")+'Variante</h2><p>'+esc(a.variante)+'</p>':"")+'</div>'+
   '<form id="metti" data-id="'+id+'" class="modulo pannello bianco"><h2>'+ic("cal")+'In agenda</h2><label>Giorno<input type="date" name="data" value="'+oggi()+'" required></label>'+sel("gruppo","Gruppo",nomiGruppi())+'<button class="btn pieno">'+ic("plus")+'Aggiungi</button><span role="status" class="esito"></span></form>'+
@@ -81,9 +82,8 @@ percorsi:function(id){if(!id)return testa("flag","Percorsi","c3")+'<div class="g
   var p=D.percorsi.find(function(x){return x.id===id});return p&&testa("flag",esc(p.title),"c3")+'<ol class="linea">'+p.tappe.map(function(t){var a=att(t.id);return '<li><span class="'+TIPO[a.categoria][1]+'">'+ic(TIPO[a.categoria][0])+'</span><div><small>'+esc(t.quando)+' · '+esc(t.nota)+'</small><a href="#/a/'+a.id+'">'+esc(a.title)+'</a></div></li>'}).join("")+'</ol><p><button class="btn" data-stampa>'+ic("print")+'Stampa</button></p>'},
 schede:function(id){var tutte=D.schede.concat(mie);if(!id)return testa("file","Schede","c2")+'<div class="griglia">'+tutte.map(function(s,i){return tile("#/schede/"+s.id,s.mia?"wand":"file","c"+(i%6+1),s.title,s.mia?"creata da te":"pronta")}).join("")+tile("#/ia","plus","c7","Nuova con IA")+'</div>';
   var s=tutte.find(function(x){return x.id===id});return s&&testa("file",esc(s.title),"c2")+'<p class="azioni"><button class="btn pieno" data-stampa>'+ic("print")+'Stampa</button>'+(s.mia?'<button class="btn" data-via-scheda="'+s.id+'">'+ic("trash")+'Elimina</button>':'')+'</p><pre class="foglio">'+esc(s.testo)+'</pre>'},
-ia:function(){var k=store("fj-openai")||{};return testa("wand","Schede IA","c6")+'<div class="due-pari"><form id="genera" class="modulo pannello bianco">'+sel("tipo","Cosa",[["scheda di gioco","Scheda gioco"],["scheda da stampare per bambini","Scheda da stampare"],["quiz a squadre con soluzioni","Quiz"],["caccia al tesoro con indizi","Caccia al tesoro"],["storia animata con ruoli","Storia"],["laboratorio creativo","Laboratorio"]])+'<label>Tema<input name="tema" required maxlength="120" placeholder="es. i pirati"></label>'+sel("eta","Età",[["6–8","6–8"],["4–5","4–5"],["9–11","9–11"],["12–14","12–14"]])+sel("min","Tempo",[["30","30′"],["15","15′"],["60","1 ora"]])+sel("luogo","Spazio",[["al chiuso","al chiuso"],["all'aperto","all'aperto"]])+'<p class="azioni"><button class="btn pieno" name="modo" value="api">'+ic("wand")+'Genera</button><button class="btn" name="modo" value="copia">'+ic("copy")+'Copia per ChatGPT</button></p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Apri ChatGPT</a><p id="statoia" role="status"></p></form>'+
-  '<div class="pannello bianco"><h2>'+ic("file")+'Risultato</h2><input id="titolo" aria-label="Titolo" placeholder="Titolo" value="'+esc(bozza.titolo)+'"><textarea id="bozza" rows="18" aria-label="Testo della scheda" placeholder="Qui compare la scheda. Puoi anche incollarla da ChatGPT.">'+esc(bozza.testo)+'</textarea><p class="azioni"><button class="btn pieno" data-salva-scheda>'+ic("check")+'Salva</button></p></div></div>'+
-  '<details class="pannello bianco"'+(k.chiave?"":" open")+'><summary>'+ic("key")+'Chiave OpenAI</summary><p>Serve una tua chiave API, a pagamento presso OpenAI. Resta in questo browser e viene cancellata quando esci. Non usarla su computer condivisi. Non scrivere nomi o dati dei ragazzi.</p><form id="chiaveia" class="filtri"><input name="chiave" type="password" autocomplete="off" placeholder="sk-…" aria-label="Chiave API" value="'+esc(k.chiave||"")+'"><button class="btn">'+ic("search")+'Carica modelli</button>'+sel("modello","Modello",(modelli.length?modelli:k.modello?[k.modello]:[]).map(function(m){return[m,m]}),k.modello)+'<button type="button" class="btn" data-via-chiave>'+ic("trash")+'Rimuovi</button></form></details>'},
+ia:function(){return testa("wand",'Box IA <span class="demo">demo</span>',"c6")+'<div class="box-ia"><form id="genera" class="modulo"><div class="chips">'+[["gioco","run","Gioco"],["quiz","help","Quiz"],["caccia","search","Caccia"],["storia","book","Storia"],["lab","scissors","Laboratorio"]].map(function(x,i){return '<label class="c'+(i+1)+'"><input type="radio" name="tipo" value="'+x[0]+'"'+(i?"":" checked")+'>'+ic(x[1],"gigante")+x[2]+'</label>'}).join("")+'</div><div class="barra">'+ic("wand","gigante")+'<input name="tema" required maxlength="80" placeholder="Scrivi un tema: i pirati, lo spazio…" aria-label="Tema"><button class="btn pieno">'+ic("play")+'Genera</button></div><div class="filtri">'+sel("eta","Età",[["6–8","6–8"],["4–5","4–5"],["9–11","9–11"],["12–14","12–14"]])+sel("min","Tempo",[["30","30′"],["15","15′"],["60","1 ora"]])+'</div><p>Demo: il testo nasce da modelli già pronti. ChatGPT non è ancora collegato.</p></form>'+
+  '<div class="pannello bianco"><input id="titolo" aria-label="Titolo" placeholder="Titolo" value="'+esc(bozza.titolo)+'"><textarea id="bozza" rows="16" aria-label="Testo della scheda" placeholder="La scheda compare qui">'+esc(bozza.testo)+'</textarea><p class="azioni"><button class="btn pieno" data-salva-scheda>'+ic("check")+'Salva</button></p></div></div>'},
 strumenti:function(){return testa("dice","Strumenti","c5")+'<div class="strumenti">'+
   '<div class="pannello c1">'+ic("timer","gigante")+'<h2>Timer</h2><p class="azioni">'+[1,3,5,10,15].map(function(m){return '<button class="btn" data-timer="'+m+'">'+m+'′</button>'}).join("")+'</p></div>'+
   '<div class="pannello c3">'+ic("play","gigante")+'<h2>Cronometro</h2><p class="numero" id="crono">0.0</p><p class="azioni"><button class="btn" data-crono>Via / stop</button></p></div>'+
@@ -114,31 +114,25 @@ function disegna(){
   $("menu").innerHTML=SEZ.map(function(g){return '<small>'+g[0]+'</small>'+g[1].map(function(n){return '<a href="#/'+n[0]+'"'+(p[0]===n[0]?' aria-current="page"':'')+'>'+ic(n[1])+n[2]+'</a>'}).join("")}).join("");
   if(p[0]==="attivita")filtra();if(p[0]==="giornata")scaletta();
 }
-$("tutto").innerHTML=SEZ.reduce(function(l,g){return l.concat(g[1])},[]).map(function(n){return '<a class="'+n[3]+'" href="#/'+n[0]+'">'+ic(n[1],"gigante")+'<b>'+n[2]+'</b></a>'}).join("");
+$("tutto").innerHTML=fjMega("","hero",SEZ.reduce(function(l,g){return l.concat(g[1])},[]).map(function(n){return ["#/"+n[0],n[1],n[2],n[3]]}));
+$("tutto").querySelector("h2").textContent="Sezioni";
 function ridisegna(){var y=scrollY;disegna();scrollTo(0,y)}
 function esito(f,t){f.querySelector(".esito").textContent=t}
 
-async function openai(path,chiave,corpo){
-  var r=await fetch("https://api.openai.com/v1/"+path,{method:corpo?"POST":"GET",headers:{"Authorization":"Bearer "+chiave,"Content-Type":"application/json"},body:corpo&&JSON.stringify(corpo)});
-  var j=await r.json().catch(function(){return{}});if(!r.ok)throw new Error(r.status===401?"Chiave non valida":(j.error&&j.error.message)||"Errore "+r.status);return j}
-function richiesta(f){return "Sei un educatore esperto. Scrivi in italiano una "+f.tipo.value+" sul tema \""+f.tema.value+"\", per età "+f.eta.value+", durata "+f.min.value+" minuti, "+f.luogo.value+". Testo semplice senza markdown né emoji, con: titolo, materiali, svolgimento a passi numerati, variante inclusiva, attenzioni di sicurezza."}
-async function genera(f,modo){
-  var st=$("statoia"),k=store("fj-openai")||{};bozza.titolo=f.tema.value;$("titolo").value=bozza.titolo;
-  if(modo==="copia"){var t=richiesta(f);try{await navigator.clipboard.writeText(t);st.textContent="Copiata: incollala in ChatGPT, poi riporta qui il risultato."}catch(e){$("bozza").value=t;st.textContent="Copia il testo a destra."}return}
-  if(!k.chiave||!k.modello){st.textContent="Inserisci la chiave e scegli il modello qui sotto, oppure usa Copia per ChatGPT.";return}
-  st.textContent="Sto scrivendo…";
-  try{var j=await openai("responses",k.chiave,{model:k.modello,input:richiesta(f),store:false});
-    var testo=(j.output||[]).flatMap(function(o){return o.content||[]}).filter(function(c){return c.type==="output_text"}).map(function(c){return c.text}).join("\n");
-    if(!testo)throw new Error("Risposta vuota: prova un altro modello");
-    bozza.testo=testo;if($("bozza"))$("bozza").value=testo;st.textContent="Fatto. Rileggila prima di usarla."}
-  catch(e){st.textContent=e.message}}
-
+var MODELLI={
+ gioco:["La sfida","Palla morbida, coni, nastro","Dividi il gruppo in due squadre e dai a ciascuna un nome ispirato al tema.|Segna il campo e nascondi al centro l'oggetto da conquistare.|A turno un giocatore per squadra supera il percorso e porta un indizio.|Vince chi ricostruisce per primo la storia."],
+ quiz:["Il grande quiz","Fogli, pennarelli, campanella","Forma squadre da quattro o cinque.|Prepara tre domande facili, tre medie e una finale sul tema.|Ogni squadra scrive la risposta e la alza al segnale.|Chi sbaglia può recuperare con un mimo."],
+ caccia:["La caccia","Buste, indizi, un piccolo tesoro","Nascondi cinque buste in cinque punti.|In ogni busta metti un enigma legato al tema.|Le squadre partono da tappe diverse.|L'ultimo indizio porta tutti allo stesso tesoro."],
+ storia:["Il racconto","Teli e oggetti di scena","Presenta il protagonista e il problema da risolvere.|Assegna un ruolo a ciascuno.|A ogni svolta il gruppo vota cosa succede.|Chiudete in cerchio con la scena preferita."],
+ lab:["Il laboratorio","Cartoncino, colla, forbici a punta tonda, colori","Mostra un esempio legato al tema.|Ognuno disegna il proprio progetto.|Si taglia, si incolla e si colora.|Allestite insieme una piccola mostra."]};
+function genera(f){
+  var m=MODELLI[f.tipo.value],tema=f.tema.value.trim(),testo=m[0].toUpperCase()+": "+tema.toUpperCase()+"\nEtà "+f.eta.value+" · "+f.min.value+" minuti\n\nMATERIALI\n"+m[1]+"\n\nSVOLGIMENTO\n"+m[2].split("|").map(function(p,i){return (i+1)+". "+p}).join("\n")+"\n\nPER TUTTI\nOffri ruoli diversi a chi non vuole correre o parlare davanti al gruppo.\n\nATTENZIONI\nControlla lo spazio e le allergie prima di iniziare.";
+  bozza={titolo:m[0]+": "+tema,testo:testo};$("titolo").value=bozza.titolo;$("bozza").value=testo}
 main.addEventListener("input",function(e){var t=e.target,d=t.dataset;if(t.closest("#filtri"))filtra();if(d.nota){agenda[d.nota].nota=t.value;store("fj-agenda",agenda)}if(t.id==="bozza")bozza.testo=t.value;if(t.id==="titolo")bozza.titolo=t.value});
 main.addEventListener("change",function(e){var t=e.target,d=t.dataset;
   if(d.fatta){agenda[d.fatta].fatta=t.checked;store("fj-agenda",agenda)}
   if(t.id==="dapp"){dapp=t.value||oggi();ridisegna()}
   if(d.presente){var g=gruppi[gsel];g.presenze=g.presenze||{};var l=(g.presenze[dapp]||[]).filter(function(i){return i!==+d.presente});if(t.checked)l.push(+d.presente);g.presenze[dapp]=l;store("fj-gruppi",gruppi)}
-  if(t.name==="modello"){var k=store("fj-openai")||{};k.modello=t.value;store("fj-openai",k)}
   if(t.id==="carica"&&t.files[0])t.files[0].text().then(function(x){var o=JSON.parse(x);if(!Array.isArray(o["fj-agenda"]))throw 0;DATI.forEach(function(k){if(Array.isArray(o[k]))store(k,o[k])});location.reload()}).catch(function(){$("esito").textContent="Il file non è un backup valido."});
 });
 main.addEventListener("submit",function(e){e.preventDefault();var f=e.target,el=f.elements;
@@ -149,11 +143,7 @@ main.addEventListener("submit",function(e){e.preventDefault();var f=e.target,el=
   if(f.id==="nuovacartella"){if(el.nome.value.trim()){cartelle.push({nome:el.nome.value.trim(),ids:[]});store("fj-cartelle",cartelle);ridisegna()}}
   if(f.id==="nuovogruppo"){var l=el.nomi.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(l.length){gsel=gruppi.push({nome:el.nome.value.trim(),nomi:l,presenze:{}})-1;store("fj-gruppi",gruppi);ridisegna()}}
   if(f.id==="profilo"){store("fj-nome",el.nome.value.trim());location.reload()}
-  if(f.id==="genera")genera(el,e.submitter&&e.submitter.value);
-  if(f.id==="chiaveia"){var chiave=el.chiave.value.trim();if(!chiave)return;openai("models",chiave).then(function(j){
-      modelli=j.data.map(function(m){return m.id}).filter(function(m){return /^gpt-/.test(m)&&!/audio|realtime|image|tts|transcribe|search|instruct|embed|codex/.test(m)}).sort().reverse();
-      var vecchio=(store("fj-openai")||{}).modello;store("fj-openai",{chiave:chiave,modello:modelli.includes(vecchio)?vecchio:modelli.find(function(m){return /mini/.test(m)})||modelli[0]});ridisegna()})
-    .catch(function(x){$("statoia").textContent=x.message})}
+  if(f.id==="genera")genera(el);
 });
 var orologio=document.createElement("button");orologio.id="orologio";orologio.hidden=true;document.body.appendChild(orologio);
 orologio.onclick=function(){clearInterval(timer);orologio.hidden=true};
@@ -173,7 +163,6 @@ main.addEventListener("click",function(e){var b=e.target.closest("button");if(!b
   if(d.viaCartella&&confirm("Eliminare la cartella?")){cartelle.splice(+d.viaCartella,1);store("fj-cartelle",cartelle);location.hash="#/cartelle"}
   if(d.viaScheda&&confirm("Eliminare la scheda?")){mie=mie.filter(function(s){return s.id!==d.viaScheda});store("fj-mieschede",mie);location.hash="#/schede"}
   if("salvaScheda" in d){var testo=$("bozza").value.trim();if(!testo)return;var s={id:"mia"+Date.now(),title:$("titolo").value.trim()||"Scheda",testo:testo,mia:true};mie.push(s);store("fj-mieschede",mie);location.hash="#/schede/"+s.id}
-  if("viaChiave" in d){localStorage.removeItem("fj-openai");modelli=[];ridisegna()}
   if(d.timer){clearInterval(timer);resta=Date.now()+d.timer*60000;orologio.hidden=false;tic();timer=setInterval(tic,500)}
   if("crono" in d){if(crono){clearInterval(crono);crono=null}else{var t0=Date.now();crono=setInterval(function(){$("crono").textContent=((Date.now()-t0)/1000).toFixed(1)},100)}}
   if(d.dado)$("dado").textContent=1+Math.floor(Math.random()*d.dado);

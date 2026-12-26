@@ -1,6 +1,8 @@
 <header class="testata"><div class="wrap">
 <a class="logo" href="{{ '/?pubblico' | relative_url }}">Feli Jones</a>
 <button class="apri-menu" aria-expanded="false" aria-controls="menu" aria-label="Menu">{% include ic.html n="menu" %}</button>
-<nav id="menu">{% for m in site.data.menu %}<div class="tendina"><button aria-expanded="false">{% include ic.html n=m.icona %}{{ m.nome }}{% include ic.html n="down" %}</button><div class="mega"><div class="mega-griglia">{% for v in m.voci %}<a class="{{ v.colore }}" href="{{ v.url | relative_url }}">{% include ic.html n=v.icona c="gigante" %}<b>{{ v.nome }}</b><small>{{ v.nota }}</small></a>{% endfor %}</div></div></div>{% endfor %}</nav>
+<nav id="menu">{% for m in site.data.menu %}<div class="tendina"><button aria-expanded="false">{% include ic.html n=m.icona %}{{ m.nome }}{% include ic.html n="down" %}</button><div class="mega"><div class="mega-in">
+<aside class="mega-eroe">{% assign v1 = m.voci | first %}{% assign n = "menu/" | append: m.icona %}{% if m.icona == "bulb" %}{% assign n = "funzione-cerca" %}{% elsif m.icona == "card" %}{% assign n = "funzione-gruppi" %}{% elsif m.icona == "smile" %}{% assign n = "chi-siamo" %}{% elsif m.icona == "grid" %}{% assign n = "hero" %}{% endif %}{% include img.html nome=n alt="" %}<div><h2>{{ m.nome }}</h2><a class="btn pieno" href="{{ v1.url | relative_url }}">{% include ic.html n="play" %}Apri</a></div></aside>
+<div class="mega-griglia">{% for v in m.voci %}<a href="{{ v.url | relative_url }}">{% assign n = "menu/" | append: v.icona %}{% include img.html nome=n alt="" %}<span class="{{ v.colore }}">{% include ic.html n=v.icona %}<b>{{ v.nome }}</b><small>{{ v.nota }}</small></span></a>{% endfor %}</div></div></div></div>{% endfor %}</nav>
 <div id="utente" class="spingi" data-base="{{ '/' | relative_url }}"><a class="btn pieno" href="{{ '/accedi/' | relative_url }}">{% include ic.html n="key" %}Accedi</a></div>
 </div></header>

@@ -4,7 +4,7 @@
     - {nome: Funzioni, url: /funzioni/, icona: grid, nota: Tutto quello che fa, colore: c1}
     - {nome: Agenda e registro, url: "/funzioni/#agenda", icona: cal, nota: Programmi e diario, colore: c2}
     - {nome: Cartelle di giochi, url: "/funzioni/#cartelle", icona: folder, nota: Raccolte pronte, colore: c3}
-    - {nome: Schede con IA, url: "/funzioni/#ia", icona: wand, nota: Con ChatGPT, colore: c4}
+    - {nome: Box IA, url: "/funzioni/#ia", icona: wand, nota: Demo, colore: c4}
     - {nome: Strumenti, url: "/funzioni/#strumenti", icona: dice, nota: "Timer, dado, squadre", colore: c5}
     - {nome: Accedi, url: /accedi/, icona: key, nota: Entra, colore: c6}
 - nome: Piani

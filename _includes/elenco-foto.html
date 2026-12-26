@@ -1,0 +1,1 @@
+<script>window.FOTO=[{% for f in site.static_files %}{% if f.path contains '/assets/img/' and f.extname != '' %}{{ f.path | relative_url | jsonify }},{% endif %}{% endfor %}""];</script>
