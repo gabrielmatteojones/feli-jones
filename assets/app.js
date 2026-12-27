@@ -47,10 +47,12 @@ function cercaTesto(){var t=q.value.trim().toLowerCase();if(!t){disegna(ultimo[0
 
 // Scheda di dettaglio
 var pagine=[],aperta=null,ritorno=null;
-function canvasScheda(s){return FJPDF.pagine({titolo:s.title,testo:s.testo.replace(/^ +/gm,function(m){return "\u00a0".repeat(m.length)}),tema:["festa","natura","mare","spazio","pirati"][D.schede.indexOf(s)%5],illustrazione:false,mono:/   /.test(s.testo)})}
-function canvasGioco(a){return FJPDF.pagine({titolo:a.title,tema:{rompi:"festa",fuori:"natura",dentro:"mare",lab:"festa",grandi:"pirati",feste:"spazio"}[a.categoria],illustrazione:false,
-  testo:"IN BREVE\n"+a.eta_min+"–"+a.eta_max+" anni · "+a.durata+" minuti · "+a.gruppo+"\n\nMATERIALI\n"+a.materiali+"\n\nCOME SI FA\n"+a.passi.map(function(p,i){return (i+1)+". "+p}).join("\n")+"\n\nVARIANTE\n"+a.variante})}
-async function scarica(id){try{await document.fonts.load("800 72px \"Bricolage Grotesque\"");await document.fonts.load("400 31px Inter")}catch(e){}
+function canvasScheda(s){return FJPDF.pagine({titolo:s.title,sezione:"Scheda",colore:"#f2c230",chiaro:true,testo:s.testo.replace(/^ +/gm,function(m){return "\u00a0".repeat(m.length)}),mono:/   /.test(s.testo)})}
+var COLORI={rompi:"#d93a26",fuori:"#1f5c43",dentro:"#2457a6",lab:"#e8782a",grandi:"#5b3a8e",feste:"#a5213c"};
+function canvasGioco(a){return FJPDF.pagine({titolo:a.title,sezione:D.categorie[a.categoria][0],colore:COLORI[a.categoria],chiaro:a.categoria==="lab",
+  dati:[["Età",a.eta_min+"–"+a.eta_max+" anni"],["Durata",a.durata+" minuti"],["Gruppo",a.gruppo],["Dove",LUOGO[a.luogo]]],
+  testo:"MATERIALI\n"+a.materiali+"\n\nCOME SI FA\n"+a.passi.map(function(p,i){return (i+1)+". "+p}).join("\n")+"\n\nVARIANTE\n"+a.variante})}
+async function scarica(id){try{await Promise.all(['800 72px "Bricolage Grotesque"',"400 30px Inter","600 30px Inter","700 22px Inter"].map(function(f){return document.fonts.load(f)}))}catch(e){}
   var x=S[id]||A[id],blob=FJPDF.pdf(S[id]?canvasScheda(x):canvasGioco(x)),l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download=x.title.replace(/[\\/:*?"<>|]/g," ")+".pdf";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href)},4000)}
 function dettaglio(id){var s=S[id],x=s||A[id];if(!x){location.hash="#/";return}
   var simili=(s?D.schede:D.attivita).filter(function(y){return y.id!==id&&(s||y.categoria===x.categoria)}).slice(0,4);
