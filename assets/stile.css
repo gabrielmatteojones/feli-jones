@@ -54,24 +54,18 @@ a.blocco:hover{translate:0 -6px}
 /* griglia e carte */
 .griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:32px 16px;padding:24px 4vw}
 .carta{min-width:0}
-.loc{display:flex;flex-direction:column;gap:12px}
-.figura{display:grid;aspect-ratio:4/3;overflow:hidden;background:var(--vuoto);border-bottom:8px solid var(--c)}
-.figura img{width:100%;height:100%;object-fit:cover;transition:scale .3s}
-.carta:hover .figura img{scale:1.05}
-.carta:hover strong{text-decoration:underline;text-underline-offset:4px}
-.loc strong{font:800 24px/1.1 var(--d);text-wrap:balance}
-.manca{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:13px;color:#6f695b;padding:10px}
-.manca i{font:400 11px ui-monospace,monospace;overflow-wrap:anywhere}
+.loc{display:flex;flex-direction:column;justify-content:space-between;gap:16px;aspect-ratio:4/3;padding:20px;background:var(--c);color:var(--f,#fff);overflow:hidden;transition:translate .2s}
+.loc .segno{width:40px;height:40px}
+.loc strong{font:800 clamp(22px,2.2vw,30px)/1.05 var(--d);text-wrap:balance;overflow-wrap:anywhere}
+.carta:hover .loc{translate:0 -6px}
 .sotto{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;color:var(--tenue);font-size:14px}
-.c-rompi{--c:#d93a26}.c-fuori{--c:#1f5c43}.c-dentro{--c:#2457a6}.c-lab{--c:#e8782a}.c-grandi{--c:#5b3a8e}.c-feste{--c:#a5213c}.foglio{--c:#f2c230}
+.c-rompi{--c:#d93a26}.c-fuori{--c:#1f5c43}.c-dentro{--c:#2457a6}.c-lab{--c:#e8782a;--f:#171717}.c-grandi{--c:#5b3a8e}.c-feste{--c:#a5213c}.foglio{--c:#f2c230;--f:#171717}
 /* dettaglio */
 #scheda{position:fixed;z-index:30;inset:0;overflow-y:auto;background:#171717b3;padding:calc(24px + env(safe-area-inset-top,0px)) 12px 40px}
 .finestra{position:relative;max-width:880px;margin:auto;background:var(--bg)}
 .chiudi{position:absolute;right:12px;top:12px;z-index:3;background:var(--su)}
-.copertina{background:var(--c);color:#fff}
-.copertina.foglio{color:var(--testo)}
-.copertina .figura{aspect-ratio:16/7;border:0}
-.copertina h2{margin:0;padding:24px 28px;font-size:clamp(32px,5vw,56px)}
+.copertina{background:var(--c);color:var(--f,#fff);padding:28px 28px 24px}
+.copertina h2{margin:16px 0 0;font-size:clamp(32px,5vw,56px)}
 .dentro{padding:24px 28px 28px}
 .azioni{display:flex;flex-wrap:wrap;gap:10px}
 .sommario{font-size:20px;font-weight:600}
@@ -82,7 +76,8 @@ a.blocco:hover{translate:0 -6px}
 .dentro li{counter-increment:n;display:flex;gap:16px;border-top:1px solid #0002;padding:14px 0}
 .dentro li::before{content:counter(n);flex:none;width:24px;font:800 26px/1 var(--d);color:var(--rosso)}
 .dentro .simili{padding:4px 0;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr))}
-.simili .loc strong{font-size:17px}
+.simili .loc{padding:14px}
+.simili .loc strong{font-size:18px}
 #pagine{display:grid;gap:14px;justify-content:center}
 #pagine canvas{width:100%;max-width:520px;height:auto;box-shadow:0 2px 12px #0003}
 /* ingresso */
@@ -107,8 +102,8 @@ summary{cursor:pointer;color:var(--tenue)}
   .blocchi{grid-template-columns:1fr}
   .blocco,.porta .blocco{min-height:0;padding:20px}
   .griglia{grid-template-columns:repeat(2,1fr);gap:24px 12px}
-  .loc strong{font-size:18px}
-  .manca i{display:none}
+  .loc{aspect-ratio:1;padding:14px}
+  .loc strong{font-size:19px}
   .dentro{padding:18px 16px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -18,10 +18,8 @@ var ETA=[[0,"Tutte le età"],[4,"3–5"],[8,"6–10"],[12,"11–14"]];
 function adatta(x){return !eta||(x.eta_min<=eta+1&&x.eta_max>=eta-1)}
 function tipo(t){return D.attivita.filter(function(a){return a.tipo===t&&adatta(a)})}
 
-// Locandina: la foto se c'è, altrimenti il riquadro che dice quale file manca.
-function foto(cartella,id){var n="/assets/img/"+cartella+"/"+id+".";return (window.FOTO||[]).find(function(f){return f.indexOf(n)>-1})}
-function figura(x,cartella){var f=foto(cartella,x.id);return '<span class="figura">'+(f?'<img src="'+esc(f)+'" alt="" loading="lazy">':'<span class="manca">'+ic("camera","xl")+'Immagine mancante<i>'+x.id+'.jpg</i></span>')+'</span>'}
-function locandina(x,scheda){return '<span class="loc '+(scheda?"foglio":"c-"+x.categoria)+'">'+figura(x,scheda?"schede":"attivita")+'<strong>'+esc(x.title)+'</strong></span>'}
+// Riquadro a colore pieno con l'icona della categoria: niente foto.
+function locandina(x,scheda){return '<span class="loc '+(scheda?"foglio":"c-"+x.categoria)+'">'+ic(scheda?"file":SEGNI[x.categoria],"segno")+'<strong>'+esc(x.title)+'</strong></span>'}
 function carta(x){var s=!!S[x.id];
   return '<article class="carta"><a href="#/'+(s?"s":"g")+'/'+x.id+'" aria-label="'+esc(x.title)+'">'+locandina(x,s)+'</a><div class="sotto">'+
    (s?'<button class="tondo pieno" data-pdf="'+x.id+'" aria-label="Scarica PDF">'+ic("download")+'</button>':'')+
@@ -56,7 +54,7 @@ async function scarica(id){try{await document.fonts.load("800 72px \"Bricolage G
   var x=S[id]||A[id],blob=FJPDF.pdf(S[id]?canvasScheda(x):canvasGioco(x)),l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download=x.title.replace(/[\\/:*?"<>|]/g," ")+".pdf";document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href)},4000)}
 function dettaglio(id){var s=S[id],x=s||A[id];if(!x){location.hash="#/";return}
   var simili=(s?D.schede:D.attivita).filter(function(y){return y.id!==id&&(s||y.categoria===x.categoria)}).slice(0,4);
-  sch.innerHTML='<div class="finestra"><button class="tondo chiudi" data-chiudi aria-label="Chiudi">'+ic("close")+'</button><div class="copertina '+(s?"foglio":"c-"+x.categoria)+'">'+figura(x,s?"schede":"attivita")+'<h2>'+esc(x.title)+'</h2></div><div class="dentro"><div class="azioni">'+
+  sch.innerHTML='<div class="finestra"><button class="tondo chiudi" data-chiudi aria-label="Chiudi">'+ic("close")+'</button><div class="copertina '+(s?"foglio":"c-"+x.categoria)+'">'+ic(s?"file":SEGNI[x.categoria],"xl")+'<h2>'+esc(x.title)+'</h2></div><div class="dentro"><div class="azioni">'+
     '<button class="b giallo" data-pdf="'+id+'">'+ic("download")+'Scarica PDF</button></div>'+
     '<p class="sommario">'+esc(x.sommario)+'</p>'+(s?'<div id="pagine"></div>':'<p class="dati">'+dati(x)+'</p><h3>'+ic("bulb")+'Serve</h3><p>'+esc(x.materiali)+'</p><h3>'+ic("list")+'Come si fa</h3><ol>'+x.passi.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ol><h3>'+ic("star")+'Variante</h3><p>'+esc(x.variante)+'</p>')+
     '<h3>Simili</h3><div class="griglia simili">'+simili.map(carta).join("")+'</div></div></div>';
