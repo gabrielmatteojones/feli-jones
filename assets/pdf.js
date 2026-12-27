@@ -1,6 +1,6 @@
 // Crea PDF A4 con decorazioni nel browser: disegna le pagine su canvas e le impacchetta in un PDF.
 var FJPDF=(function(){
-var W=1240,H=1754,D="'Fredoka',system-ui,sans-serif",B="Nunito,system-ui,sans-serif";
+var W=1240,H=1754,D="'Bricolage Grotesque',system-ui,sans-serif",B="Inter,system-ui,sans-serif";
 var TEMI={
  festa:{nome:"Festa",icona:"gift",a:"#d9432b",b:"#f4e04d",c:"#f2a7c3",sfondo:"#fff8e6"},
  natura:{nome:"Natura",icona:"sun",a:"#14763c",b:"#f4e04d",c:"#9bcf6a",sfondo:"#f6fbe9"},
@@ -43,17 +43,17 @@ function pagine(o){
   var t=TEMI[o.tema]||TEMI.festa,out=[],c,x,y;
   function nuova(){c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");cornice(x,o.tema);out.push(c);y=130}
   nuova();
-  x.font="700 72px "+D;var tit=righe(x,o.titolo||"La mia scheda",W-440).slice(0,3),alto=Math.max(150,tit.length*78+60);
+  x.font="800 72px "+D;var tit=righe(x,o.titolo||"La mia scheda",W-440).slice(0,3),alto=Math.max(150,tit.length*78+60);
   x.fillStyle=t.a;x.beginPath();x.roundRect(120,y,W-240,alto,30);x.fill();
   x.fillStyle="#fff8e6";x.textBaseline="middle";tit.forEach(function(l,i){x.fillText(l,160,y+alto/2+(i-(tit.length-1)/2)*78)});
   cerchio(x,W-200,y+alto/2,54,t.b);icona(x,t.icona,W-236,y+alto/2-36,72,"#17261c");y+=alto+30;
   if(o.foto){var w=W-240,h=520,k=Math.max(w/o.foto.width,h/o.foto.height),sw=w/k,sh=h/k;x.save();x.beginPath();x.roundRect(120,y,w,h,28);x.clip();x.drawImage(o.foto,(o.foto.width-sw)/2,(o.foto.height-sh)/2,sw,sh,120,y,w,h);x.restore();y+=h+34}
   else if(o.illustrazione){scena(x,o.tema,120,y,W-240,440);y+=474}
-  x.textBaseline="top";x.font=o.mono?"600 26px ui-monospace,Menlo,Consolas,monospace":"500 31px "+B;
+  x.textBaseline="top";x.font=o.mono?"600 26px ui-monospace,Menlo,Consolas,monospace":"400 31px "+B;
   righe(x,o.testo||"",W-270).forEach(function(l){
     var titolo=!(o.mono&&/  /.test(l))&&l.length>2&&l===l.toUpperCase()&&/[A-ZÀ-Ü]/.test(l)&&!/_|\[/.test(l);
     if(y>H-200){nuova();x.textBaseline="top"}
-    x.font=titolo?"700 36px "+D:(o.mono?"600 26px ui-monospace,Menlo,Consolas,monospace":"500 31px "+B);if(titolo)cerchio(x,128,y+19,9,t.c);x.fillStyle=titolo?t.a:"#17261c";
+    x.font=titolo?"800 36px "+D:(o.mono?"600 26px ui-monospace,Menlo,Consolas,monospace":"400 31px "+B);if(titolo)cerchio(x,128,y+19,9,t.c);x.fillStyle=titolo?t.a:"#17261c";
     x.fillText(l,titolo?148:135,y);y+=titolo?52:45});
   return out}
 function pdf(canvas){
