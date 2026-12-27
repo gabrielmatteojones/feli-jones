@@ -2,35 +2,27 @@
 ---
 <!doctype html>
 <html lang="it">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Feli Jones · Portale</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-</head>
-<body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}" data-ia="{{ site.data.ia.url }}">
+<head>{% include testa.html %}<meta name="robots" content="noindex"></head>
+<body data-base="{{ '/' | relative_url }}">
 {% include sprite.html %}
-<header class="testata"><div class="wrap">
-<a class="logo" href="#/">Feli Jones</a>
-<button class="apri-menu" aria-expanded="false" aria-controls="menu" aria-label="Menu">{% include ic.html n="menu" %}</button>
-<div class="tendina"><button aria-expanded="false">{% include ic.html n="grid" %}<span class="largo-solo">Sezioni</span>{% include ic.html n="down" %}</button><div class="mega" id="tutto"></div></div>
-<form id="cercaglobale" role="search">{% include ic.html n="search" %}<input type="search" placeholder="Cerca" aria-label="Cerca un'attività"></form>
-<div id="utente" class="spingi" data-base="{{ '/' | relative_url }}"></div>
-</div></header>
-<div class="telaio"><nav id="menu" class="laterale" aria-label="Sezioni"></nav><main id="main"><p>Apro il portale…</p></main></div>
-<footer class="piede"><div class="wrap"><p class="fondo"><a href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a> · <a href="{{ '/faq/' | relative_url }}">Aiuto</a> · <a href="{{ '/privacy/' | relative_url }}">Privacy</a></p></div></footer>
-<script>
-// Se qualcosa va storto, non restare fermi sulla scritta di attesa.
-(function(){function aiuto(){var m=document.getElementById("main");if(!m||m.textContent.indexOf("Apro il portale")<0)return;
-m.innerHTML='<h2>Il portale non si è aperto</h2><p class="azioni"><button class="btn pieno" id="riprova">Ricarica</button> <a class="btn" href="{{ '/?pubblico' | relative_url }}">Sito pubblico</a></p>';
-document.getElementById("riprova").onclick=function(){location.reload()}}
-addEventListener("error",aiuto);addEventListener("unhandledrejection",aiuto);setTimeout(aiuto,10000)})();
-</script>
+<header id="barra">
+  <a class="logo" href="#/"><span>Feli</span><span>Jones</span></a>
+  <nav id="nav" aria-label="Sezioni">
+    <a href="#/" data-v="">{% include ic.html n="home" %}<b>Home</b></a>
+    <a href="#/giochi" data-v="giochi">{% include ic.html n="dice" %}<b>Giochi</b></a>
+    <a href="#/attivita" data-v="attivita">{% include ic.html n="scissors" %}<b>Attività</b></a>
+    <a href="#/schede" data-v="schede">{% include ic.html n="file" %}<b>Schede</b></a>
+    <a href="#/lista" data-v="lista">{% include ic.html n="heart" %}<b>La mia lista</b></a>
+  </nav>
+  <label class="cerca">{% include ic.html n="search" %}<input id="q" type="search" placeholder="Cerca" aria-label="Cerca"></label>
+  <button id="esci" class="tondo" aria-label="Esci" title="Esci">{% include ic.html n="out" %}</button>
+</header>
+<main id="main"></main>
+<div id="scheda" hidden role="dialog" aria-modal="true"></div>
+<div id="gioco" hidden role="dialog" aria-modal="true"></div>
 {% include elenco-foto.html %}
 <script src="{{ '/assets/chiave.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/sito.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/pdf.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/ia.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-<script src="{{ '/assets/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/app.js' | relative_url }}?v={{ site.time | date: '%s' }}" onerror="document.getElementById('main').textContent='Il portale non si è aperto. Ricarica la pagina.'"></script>
 </body>
 </html>

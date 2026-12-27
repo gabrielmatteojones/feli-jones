@@ -1,26 +1,8 @@
 # Feli Jones
 
-- `/` sito pubblico (funzioni, piani, blog, chi siamo, contatti, note legali)
-- `/app/` portale riservato con password
+Giochi, attività e schede già pronti, in un'interfaccia a locandine. Sito Jekyll su GitHub Pages.
 
-## Versione demo
-
-Accesso con un tocco o con la password `demo-feli-jones`. Chiunque può entrare: non mettere dati veri. Il box IA non è collegato a ChatGPT.
-
-Le foto mancanti si vedono come riquadri "Immagine mancante" con il nome del file: vedi IMMAGINI.md.
-
-## Cose da compilare
-- Immagini: [IMMAGINI.md](IMMAGINI.md)
-- Social: `_data/social.yml`
-- Email e luogo: `_data/contatti.yml`
-- Prezzi e link di pagamento: `_data/piani.yml`
-- Menu a tendina: `_data/menu.yml`
-- Articoli: `_posts/AAAA-MM-GG-titolo.md`
-- Note legali: `privacy/`, `cookie/`, `termini/` (bozze)
-
-## Pubblicare
-Settings, Pages, "Deploy from a branch", `main`, `/ (root)`. Con GitHub gratuito il repository deve essere pubblico.
-
-## Limiti
-La password è unica per l'équipe e i piani non bloccano funzioni diverse. Per account e pagamenti veri serve un servizio esterno.
-I testi delle attività sono cifrati; per modificarli vedi il repository privato `feli-jones-contenuti`.
+- `index.html` è l'ingresso, `app/` è il portale.
+- I contenuti si modificano nel repository privato `feli-jones-contenuti` e arrivano qui cifrati.
+- Le immagini da caricare sono elencate in `IMMAGINI.md`.
+- Password demo: `demo-feli-jones` (pubblica: non inserire dati veri).

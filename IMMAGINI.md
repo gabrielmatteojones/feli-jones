@@ -1,49 +1,12 @@
 # Immagini da caricare
 
-Usa il nome indicato (vanno bene .jpg, .png o .webp, tutto in minuscolo).
-Sul sito, ogni foto non ancora caricata appare come riquadro "Immagine mancante" con il nome del file da usare.
+Stesso nome del file indicato, formato .jpg, 1200×825. Finché manca, il portale mostra il riquadro "Immagine mancante".
 
-Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di minori riconoscibili senza il consenso scritto dei genitori.
+## Giochi e attività
+[Carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/attivita)
 
-## Sito ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img))
-
-| File | Misure | Dove |
-|---|---|---|
-| hero | quadrata 1600×1600 | Home, in alto |
-| accedi | quadrata 1200×1200 | Pagina Accedi |
-| centri-estivi | 1200×900 | Home, Pensato per |
-| scuole | 1200×900 | Home e pagina Scuole |
-| associazioni | 1200×900 | Home e pagina Associazioni |
-| parrocchie | 1200×900 | Home e pagina Parrocchie |
-| funzione-crea | 1200×900 | Funzioni |
-| chi-siamo | 1200×900 | Chi siamo |
-| funzione-cerca | 1200×900 | Funzioni: cerca |
-| funzione-agenda | 1200×900 | Funzioni: agenda |
-| funzione-gruppi | 1200×900 | Funzioni: gruppi |
-| funzione-strumenti | 1200×900 | Funzioni: strumenti |
-| funzione-cartelle | 1200×900 | Funzioni |
-
-## Blog ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/blog))
-
-| File | Misure |
+| File | Titolo |
 |---|---|
-| un-gioco-per-tutti | 1600×900 |
-| quando-due-litigano | 1600×900 |
-| spiegare-un-gioco | 1600×900 |
-| befana-senza-stress | 1600×900 |
-
-## Attività ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/attivita))
-
-Misure: 1200×900.
-
-| File | Attività |
-|---|---|
-| il-consiglio-dei-ragazzi | Il consiglio dei ragazzi |
-| il-racconto-in-scena | Il racconto in scena |
-| cerchio-del-grazie | Cerchio del grazie |
-| la-mappa-del-quartiere | La mappa del quartiere |
-| intervista-impossibile | Intervista impossibile |
-| il-patto-del-gruppo | Il patto del gruppo |
 | bandiera-genovese | Bandiera genovese |
 | caccia-al-tesoro-a-indizi | Caccia al tesoro a indizi |
 | cerca-qualcuno-che | Cerca qualcuno che |
@@ -93,37 +56,29 @@ Misure: 1200×900.
 | indovina-chi-porta-il-dono | Indovina chi porta il dono |
 | gran-ballo-delle-statue | Gran ballo delle statue |
 | il-calendario-dei-desideri | Il calendario dei desideri |
+| il-patto-del-gruppo | Il patto del gruppo |
+| intervista-impossibile | Intervista impossibile |
+| la-mappa-del-quartiere | La mappa del quartiere |
+| cerchio-del-grazie | Cerchio del grazie |
+| il-racconto-in-scena | Il racconto in scena |
+| il-consiglio-dei-ragazzi | Il consiglio dei ragazzi |
 
-## Menu a tendina (carica in `assets/img/menu`)
+## Schede
+[Carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/schede)
 
-Misure: 1200×900.
-
-| File |
-|---|
-| book |
-| bulb |
-| cal |
-| card |
-| dice |
-| file |
-| flag |
-| folder |
-| globe |
-| grid |
-| heart |
-| help |
-| home |
-| key |
-| mail |
-| out |
-| route |
-| search |
-| shield |
-| smile |
-| user |
-| users |
-| wand |
-| print |
-| pin |
-| sun |
-| home |
+| File | Titolo |
+|---|---|
+| bingo-delle-conoscenze | Bingo delle conoscenze |
+| caccia-in-natura | Caccia in natura |
+| diploma-di-partecipazione | Diploma di partecipazione |
+| griglia-di-programmazione | Griglia di programmazione |
+| scheda-delle-emozioni | Scheda delle emozioni |
+| verifica-di-fine-giornata | Verifica di fine giornata |
+| la-nostra-bandiera | La nostra bandiera |
+| tabellone-punti | Tabellone punti |
+| nomi-cose-citta | Nomi, cose, città |
+| battaglia-navale | Battaglia navale |
+| il-mio-grazie | Il mio grazie |
+| semaforo-delle-idee | Il semaforo delle idee |
+| la-mia-mappa-del-tesoro | Mappa del tesoro |
+| ricetta-del-gruppo | La ricetta del gruppo |

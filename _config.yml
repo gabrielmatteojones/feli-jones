@@ -1,9 +1,4 @@
 title: Feli Jones
-description: Il portale di giochi, attività e schede pronte per scuole, associazioni e parrocchie
+description: Giochi, attività e schede già pronti per scuole, associazioni e parrocchie
 lang: it
-future: true
-permalink: /blog/:title/
-exclude: [README.md, IMMAGINI.md, ia]
-defaults:
-  - scope: {path: "", type: posts}
-    values: {layout: post}
+exclude: [README.md, IMMAGINI.md]
