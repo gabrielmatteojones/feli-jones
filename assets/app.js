@@ -18,8 +18,8 @@ var fav=arr("fj-lista"),recenti=arr("fj-recenti"),agenda=arr("fj-agenda"),gruppi
 // I nomi dei ragazzi non si salvano: ripulisce anche i dati lasciati dalle versioni precedenti.
 function soloNumeri(l){return l.map(function(g){var p={};Object.keys(g.presenze||{}).forEach(function(d){var v=g.presenze[d];p[d]=Array.isArray(v)?v.length:+v||0});return {nome:String(g.nome||"Gruppo"),eta:String(g.eta||""),quanti:+g.quanti||(g.nomi?g.nomi.length:0),presenze:p}})}
 gruppi=soloNumeri(gruppi);if(gruppi.length)store("fj-gruppi",gruppi);
-var pdfIn={titolo:"",testo:"",tema:"festa",illu:true,foto:null},pagine=[];
-var giornata=null,punti=[0,0],timer=null,resta=0,crono=null,vista="tabella",ordine=["title",1],cercato="",filtroTipo="",gsel=0,bozza={testo:"",titolo:""};
+var doc=null,pagine=[],turno=0,temaG="";
+var giornata=null,punti=[0,0],timer=null,resta=0,crono=null,vista="tabella",ordine=["title",1],cercato="",filtroTipo="",gsel=0;
 var oggi=function(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 var mese=oggi().slice(0,7),giorno=oggi(),dapp=oggi();
 var ita=function(g){return new Date(g+"T12:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})};
@@ -38,24 +38,27 @@ var ETA=[["7","6–8"],["4","4–5"],["10","9–11"],["13","12–14"]];
 var nomiGruppi=function(){return [["","—"]].concat(gruppi.map(function(x){return[x.nome,x.nome]}))};
 function adatta(a,eta,l){return (!eta||(eta>=a.eta_min&&eta<=a.eta_max))&&(!l||a.luogo===l||a.luogo==="o")}
 function voce(v,i,conGiorno){var a=att(v.id);if(!a)return"";return '<tr><td>'+(conGiorno?ita(v.data):esc(v.gruppo||"—"))+'</td><td><a href="#/a/'+a.id+'">'+esc(a.title)+'</a></td><td><label class="spunta"><input type="checkbox" data-fatta="'+i+'"'+(v.fatta?" checked":"")+'>'+ic("check")+'</label></td><td><input data-nota="'+i+'" value="'+esc(v.nota||"")+'" placeholder="Nota, senza nomi" aria-label="Nota"></td><td><button class="tondo" data-togli="'+i+'" aria-label="Togli">'+ic("trash")+'</button></td></tr>'}
-function monta(eta,min,l){var pool=D.attivita.filter(function(a){return a.categoria!=="feste"&&adatta(a,eta,l)}).sort(function(){return Math.random()-.5}),s=[],tot=0,usate={};
+function parole(t){return t.toLowerCase().split(/[^a-zà-ù]+/).filter(function(p){return p.length>3}).map(function(p){return p.slice(0,-1)})}
+function lancio(tema,i,n){return i===0?"Lancio: oggi il filo è "+tema+". Chiedi che cosa viene in mente a ciascuno.":i===n-1?"Chiusura: in cerchio, una cosa scoperta sul tema: "+tema+".":"Lancio: presenta il gioco come una missione legata a "+tema+"."}
+function monta(eta,min,l,tema){var ch=parole(tema||""),peso=function(a){var t=(a.title+" "+a.sommario+" "+a.materiali).toLowerCase();return ch.filter(function(p){return t.indexOf(p)>-1}).length};
+  var pool=D.attivita.filter(function(a){return a.categoria!=="feste"&&adatta(a,eta,l)}).sort(function(){return Math.random()-.5}).sort(function(a,b){return peso(b)-peso(a)}),s=[],tot=0,usate={};
   function prendi(f){var a=pool.find(function(a){return !s.includes(a)&&tot+a.durata<=min&&f(a)});if(!a)return false;s.push(a);tot+=a.durata;usate[a.categoria]=1;return true}
   prendi(function(a){return a.categoria==="rompi"});
   while(prendi(function(a){return a.categoria!=="rompi"&&!usate[a.categoria]})||prendi(function(a){return a.categoria!=="rompi"}));
-  return {l:s,tot:tot}}
+  return {l:s,tot:tot,tema:(tema||"").trim()}}
 function tutteCartelle(){return D.cartelle.map(function(c){return{id:c.id,nome:c.nome,icona:c.icona,ids:c.ids}}).concat(cartelle.map(function(c,i){return{id:"mia-"+i,nome:c.nome,icona:"folder",ids:c.ids,mia:i}}))}
 function folder(c,i){return '<a class="cartella c'+(i%6+1)+'" href="#/cartelle/'+c.id+'">'+ic(c.icona,"gigante")+'<b>'+esc(c.nome)+'</b><small>'+c.ids.length+' giochi</small></a>'}
 
 var SEZ=[["Il mio lavoro",[["","home","Bacheca","c1"],["agenda","cal","Agenda","c3"],["diario","book","Diario","c5"],["gruppi","users","Gruppi","c4"]]],
  ["Giochi",[["attivita","search","Cerca","c6"],["cartelle","folder","Cartelle","c2"],["giornata","route","Giornata","c1"],["percorsi","flag","Percorsi","c3"],["lista","heart","Preferiti","c4"]]],
- ["Crea",[["ia","wand","Box IA","c6"],["pdf","print","Crea PDF","c1"],["schede","file","Schede","c2"],["strumenti","dice","Strumenti","c5"],["guide","bulb","Guide","c1"]]]];
+ ["Crea",[["crea","wand","Crea","c1"],["schede","file","Schede","c2"],["strumenti","dice","Strumenti","c5"],["guide","bulb","Guide","c1"]]]];
 
 var viste={
 "":function(){var t=oggi(),nome=store("fj-nome")||"",fatte=agenda.filter(function(v){return v.fatta});
   var prossime=agenda.map(function(v,i){return[v,i]}).filter(function(x){return x[0].data>=t}).sort(function(x,y){return x[0].data.localeCompare(y[0].data)}).slice(0,5);
   var del=D.attivita[Math.floor(Date.now()/864e5)%D.attivita.length];
   var barre=Object.keys(D.categorie).map(function(k){var n=fatte.filter(function(v){var a=att(v.id);return a&&a.categoria===k}).length;return '<li>'+ic(TIPO[k][0])+'<span>'+D.categorie[k][0]+'</span><i class="'+TIPO[k][1]+'" style="width:'+Math.min(100,4+n*12)+'%"></i><b>'+n+'</b></li>'}).join("");
-  return testa("smile","Ciao "+esc(nome),"c7")+'<div class="riquadri">'+
+  return testa("smile","Ciao "+esc(nome),"c7")+barraCrea()+'<div class="riquadri">'+
   [["agenda",agenda.filter(function(v){return v.data===t}).length,"oggi","c1","cal"],["diario",fatte.length,"fatte","c2","check"],["gruppi",gruppi.length,"gruppi","c3","users"],["lista",fav.length,"preferiti","c4","heart"]].map(function(q){return '<a class="tile '+q[3]+'" href="#/'+q[0]+'">'+ic(q[4],"gigante")+'<b class="numero">'+q[1]+'</b><small>'+q[2]+'</small></a>'}).join("")+'</div>'+
   '<div class="due-pari"><div class="pannello '+TIPO[del.categoria][1]+'">'+ic(TIPO[del.categoria][0],"gigante")+'<small>Gioco del giorno</small><h2>'+esc(del.title)+'</h2><a class="btn" href="#/a/'+del.id+'">'+ic("play")+'Apri</a></div><div class="pannello bianco"><h2>Il tuo mix</h2><ul class="barre">'+barre+'</ul></div></div>'+
   '<section><h2>'+ic("cal")+'In programma</h2>'+tabella(prossime.map(function(x){return voce(x[0],x[1],true)}),"Agenda libera")+'</section>'+
@@ -81,16 +84,14 @@ a:function(id){var a=att(id);if(!a)return null;recenti=[id].concat(recenti.filte
 cartelle:function(id){var l=tutteCartelle();if(id){var c=l.find(function(x){return x.id===id});if(!c)return null;var g=c.ids.map(att).filter(Boolean);
     return testa(c.icona,esc(c.nome),"c2")+'<p class="azioni"><a class="btn" href="#/cartelle">'+ic("left")+'Cartelle</a>'+(c.mia!==undefined?'<button class="btn" data-via-cartella="'+c.mia+'">'+ic("trash")+'Elimina</button>':'')+'</p>'+(g.length?griglia(g):'<div class="vuoto">'+ic("folder","gigante")+'<p>Cartella vuota</p></div>')}
   return testa("folder","Cartelle","c2")+'<div class="cartelle">'+l.map(folder).join("")+'</div><form id="nuovacartella" class="filtri"><input name="nome" placeholder="Nome nuova cartella" aria-label="Nome nuova cartella" maxlength="30" required><button class="btn pieno">'+ic("plus")+'Crea</button></form>'},
-giornata:function(){return testa("route","Giornata","c1")+'<form id="piano" class="filtri pannello bianco">'+sel("eta","Età",ETA)+sel("min","Tempo",[["60","1 ora"],["120","2 ore"],["180","3 ore"]])+sel("luogo","Spazio",[["d","al chiuso"],["f","all'aperto"],["","entrambi"]])+'<button class="btn pieno">'+ic("wand")+'Crea</button></form><div id="scaletta"></div>'},
+giornata:function(){return testa("route","Giornata","c1")+'<form id="piano" class="filtri pannello bianco">'+sel("eta","Età",ETA)+sel("min","Tempo",[["60","1 ora"],["120","2 ore"],["180","3 ore"]])+sel("luogo","Spazio",[["d","al chiuso"],["f","all'aperto"],["","entrambi"]])+'<label class="tema">Tema<input name="tema" maxlength="60" placeholder="facoltativo: la pace, i pirati…" value="'+esc(temaG)+'"></label><button class="btn pieno">'+ic("wand")+'Crea</button></form><div id="scaletta"></div>'},
 percorsi:function(id){if(!id)return testa("flag","Percorsi","c3")+'<div class="griglia">'+D.percorsi.map(function(p,i){return tile("#/percorsi/"+p.id,"route","c"+(i%6+1),p.title,p.durata_totale)}).join("")+'</div>';
   var p=D.percorsi.find(function(x){return x.id===id});return p&&testa("flag",esc(p.title),"c3")+'<ol class="linea">'+p.tappe.map(function(t){var a=att(t.id);return '<li><span class="'+TIPO[a.categoria][1]+'">'+ic(TIPO[a.categoria][0])+'</span><div><small>'+esc(t.quando)+' · '+esc(t.nota)+'</small><a href="#/a/'+a.id+'">'+esc(a.title)+'</a></div></li>'}).join("")+'</ol><p><button class="btn" data-stampa>'+ic("print")+'Stampa</button></p>'},
-schede:function(id){var tutte=D.schede.concat(mie);if(!id)return testa("file","Schede","c2")+'<div class="griglia">'+tutte.map(function(s,i){return tile("#/schede/"+s.id,s.mia?"wand":"file","c"+(i%6+1),s.title,s.mia?"creata da te":"pronta")}).join("")+tile("#/ia","plus","c7","Nuova con IA")+'</div>';
+schede:function(id){var tutte=D.schede.concat(mie);if(!id)return testa("file","Schede","c2")+'<div class="griglia">'+tutte.map(function(s,i){return tile("#/schede/"+s.id,s.mia?"wand":"file","c"+(i%6+1),s.title,s.mia?"creata da te":"pronta")}).join("")+tile("#/crea","plus","c7","Creane una nuova")+'</div>';
   var s=tutte.find(function(x){return x.id===id});return s&&testa("file",esc(s.title),"c2")+'<p class="azioni"><button class="btn pieno" data-pdf-scheda="'+s.id+'">'+ic("download")+'PDF decorato</button><button class="btn" data-stampa>'+ic("print")+'Stampa</button>'+(s.mia?'<button class="btn" data-via-scheda="'+s.id+'">'+ic("trash")+'Elimina</button>':'')+'</p><pre class="foglio">'+esc(s.testo)+'</pre>'},
-ia:function(){return testa("wand",'Box IA <span class="demo">demo</span>',"c6")+'<div class="box-ia"><form id="genera" class="modulo"><div class="chips">'+[["gioco","run","Gioco"],["quiz","help","Quiz"],["caccia","search","Caccia"],["storia","book","Storia"],["lab","scissors","Laboratorio"]].map(function(x,i){return '<label class="c'+(i+1)+'"><input type="radio" name="tipo" value="'+x[0]+'"'+(i?"":" checked")+'>'+ic(x[1],"gigante")+x[2]+'</label>'}).join("")+'</div><div class="barra">'+ic("wand","gigante")+'<input name="tema" required maxlength="80" placeholder="Scrivi un tema: i pirati, lo spazio…" aria-label="Tema"><button class="btn pieno">'+ic("play")+'Genera</button></div><div class="filtri">'+sel("eta","Età",[["6–8","6–8"],["4–5","4–5"],["9–11","9–11"],["12–14","12–14"]])+sel("min","Tempo",[["30","30′"],["15","15′"],["60","1 ora"]])+'</div><p>Demo: il testo nasce da modelli già pronti. ChatGPT non è ancora collegato.</p></form>'+
-  '<div class="pannello bianco"><input id="titolo" aria-label="Titolo" placeholder="Titolo" value="'+esc(bozza.titolo)+'"><textarea id="bozza" rows="16" aria-label="Testo della scheda" placeholder="La scheda compare qui">'+esc(bozza.testo)+'</textarea><p class="azioni"><button class="btn pieno" data-salva-scheda>'+ic("check")+'Salva</button><button class="btn" data-pdf-bozza>'+ic("print")+'Crea PDF</button></p></div></div>'},
-pdf:function(){var T=FJPDF.temi;return testa("print",'Crea PDF',"c1")+'<div class="due-pari"><div><form id="pdfform" class="modulo pannello bianco" novalidate><div class="chips temi">'+Object.keys(T).map(function(k){return '<label style="background:'+T[k].a+';color:#fff"><input type="radio" name="tema" value="'+k+'"'+(pdfIn.tema===k?" checked":"")+'>'+ic(T[k].icona,"gigante")+T[k].nome+'</label>'}).join("")+'</div><label>Titolo<input name="titolo" maxlength="80" value="'+esc(pdfIn.titolo)+'" placeholder="es. Caccia al tesoro dei pirati"></label><label>Testo (le righe in MAIUSCOLO diventano titoletti)<textarea name="testo" rows="10">'+esc(pdfIn.testo)+'</textarea></label><label class="riga-check"><input type="checkbox" name="illu"'+(pdfIn.illu?" checked":"")+'> Illustrazione del tema</label></form>'+
-  '<div class="pannello c6">'+ic("wand","gigante")+'<h2>Illustrazione con ChatGPT <span class="demo">presto</span></h2><p>Per ora: copia la richiesta, crea l\'immagine in ChatGPT e caricala qui.</p><p class="azioni"><button class="btn" data-prompt>'+ic("copy")+'Copia richiesta</button><label class="btn pieno">'+ic("upload")+'Carica immagine<input type="file" id="fotopdf" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn" data-via-foto>'+ic("trash")+'Togli immagine</button></p><p id="statopdf" role="status"></p></div></div>'+
-  '<div class="pannello bianco"><h2>'+ic("file")+'Anteprima</h2><p class="azioni"><button class="btn pieno" data-scarica-pdf>'+ic("download")+'Scarica PDF</button></p><div id="anteprima" class="anteprima-pdf"></div></div></div>'},
+crea:function(){return testa("wand",'Cosa ti serve?'+(FJIA.attiva?"":' <span class="demo">demo</span>'),"c6")+barraCrea()+
+  (doc?'<div class="due-pari"><div class="pannello bianco"><p class="azioni"><button class="btn pieno" data-scarica-pdf>'+ic("download")+'Scarica PDF</button><button class="btn" data-salva-scheda>'+ic("check")+'Salva</button></p><p id="statoia" role="status">'+esc(doc.stato||"")+'</p><details><summary>'+ic("file")+'Ritocca il testo</summary><input id="titolo" aria-label="Titolo" value="'+esc(doc.titolo)+'"><textarea id="bozza" rows="16" aria-label="Testo">'+esc(doc.testo)+'</textarea></details></div><div id="anteprima" class="anteprima-pdf"></div></div>':
+  '<p class="azioni">'+["Caccia al tesoro sui pirati, 8 anni","Quiz sull\'ambiente per la primaria","Storia sullo spazio, 45 minuti","Laboratorio sulla pace per le medie"].map(function(x){return '<button class="btn" data-esempio="'+esc(x)+'">'+esc(x)+'</button>'}).join("")+'</p>')},
 strumenti:function(){return testa("dice","Strumenti","c5")+'<div class="strumenti">'+
   '<div class="pannello c1">'+ic("timer","gigante")+'<h2>Timer</h2><p class="azioni">'+[1,3,5,10,15].map(function(m){return '<button class="btn" data-timer="'+m+'">'+m+'′</button>'}).join("")+'</p></div>'+
   '<div class="pannello c3">'+ic("play","gigante")+'<h2>Cronometro</h2><p class="numero" id="crono">0.0</p><p class="azioni"><button class="btn" data-crono>Via / stop</button></p></div>'+
@@ -112,42 +113,41 @@ function filtra(){var f=$("filtri"),q=f.q.value.trim().toLowerCase(),eta=+f.eta.
   $("ris").innerHTML=!r.length?'<div class="vuoto">'+ic("search","gigante")+'<p>Nessun risultato</p></div>':vista==="schede"?griglia(r):'<div class="scorri"><table><tr>'+th+'</tr>'+r.map(function(a){return '<tr><td><a href="#/a/'+a.id+'">'+esc(a.title)+'</a></td><td><span class="eti '+TIPO[a.categoria][1]+'">'+ic(TIPO[a.categoria][0])+D.categorie[a.categoria][0]+'</span></td><td>'+a.eta_min+'–'+a.eta_max+'</td><td>'+a.durata+'</td><td>'+ic(a.luogo==="d"?"home":a.luogo==="f"?"sun":"pin")+' '+luogo[a.luogo]+'</td></tr>'}).join("")+'</table></div>';
   main.querySelector("[data-vista]").innerHTML=vista==="schede"?ic("list")+"Tabella":ic("grid")+"Schede";$("quante").textContent=r.length+" giochi"}
 function scaletta(){var el=$("scaletta");if(!el||!giornata)return;var t=0;
-  el.innerHTML=giornata.l.length?'<h2>'+giornata.tot+' minuti</h2><ol class="linea">'+giornata.l.map(function(a){var s=t;t+=a.durata;return '<li><span class="'+TIPO[a.categoria][1]+'">'+ic(TIPO[a.categoria][0])+'</span><div><small>da '+s+'′ · '+a.durata+'′ · '+esc(a.materiali)+'</small><a href="#/a/'+a.id+'">'+esc(a.title)+'</a></div></li>'}).join("")+'</ol><button class="btn" data-stampa>'+ic("print")+'Stampa</button>':'<div class="vuoto">'+ic("route","gigante")+'<p>Cambia spazio o età</p></div>'}
+  el.innerHTML=giornata.l.length?'<h2>'+(giornata.tema?esc(giornata.tema.charAt(0).toUpperCase()+giornata.tema.slice(1))+" · ":"")+giornata.tot+' minuti</h2><ol class="linea">'+giornata.l.map(function(a){var s=t;t+=a.durata;return '<li><span class="'+TIPO[a.categoria][1]+'">'+ic(TIPO[a.categoria][0])+'</span><div><small>da '+s+'′ · '+a.durata+'′ · '+esc(a.materiali)+'</small><a href="#/a/'+a.id+'">'+esc(a.title)+'</a>'+(giornata.tema?'<p>'+esc(lancio(giornata.tema,giornata.l.indexOf(a),giornata.l.length))+'</p>':'')+'</div></li>'}).join("")+'</ol><p class="azioni"><button class="btn pieno" data-pdf-giornata>'+ic("download")+'PDF della giornata</button><button class="btn" data-stampa>'+ic("print")+'Stampa</button></p>':'<div class="vuoto">'+ic("route","gigante")+'<p>Cambia spazio o età</p></div>'}
 var attesa=null;
-function anteprima(){var f=$("pdfform");if(!f)return;var el=f.elements;pdfIn.titolo=el.titolo.value;pdfIn.testo=el.testo.value;pdfIn.tema=el.tema.value;pdfIn.illu=el.illu.checked;
-  clearTimeout(attesa);attesa=setTimeout(function(){var v=$("anteprima");if(!v)return;pagine=FJPDF.pagine({titolo:pdfIn.titolo,testo:pdfIn.testo,tema:pdfIn.tema,illustrazione:pdfIn.illu,foto:pdfIn.foto});v.replaceChildren.apply(v,pagine)},150)}
-function apriPdf(titolo,testo){pdfIn.titolo=titolo;pdfIn.testo=testo;location.hash="#/pdf"}
+function anteprima(){clearTimeout(attesa);attesa=setTimeout(function(){var v=$("anteprima");if(!v||!doc)return;pagine=FJPDF.pagine({titolo:doc.titolo,testo:doc.testo,tema:doc.tema,illustrazione:true,foto:doc.foto});v.replaceChildren.apply(v,pagine)},120)}
+function apri(d){doc=d;pagine=[];if(location.hash==="#/crea"){disegna()}else location.hash="#/crea"}
+function apriPdf(titolo,testo){turno++;apri({titolo:titolo,testo:testo,tema:FJIA.analizza(titolo+" "+testo.slice(0,200)).tema})}
+// Un campo solo: testo, tema, decorazioni e illustrazione arrivano da soli.
+async function crea(richiesta){
+  var mio=++turno;apri(null);main.querySelector(".crea").insertAdjacentHTML("afterend",'<p class="attesa" role="status">'+ic("wand","gigante")+'Sto preparando la tua scheda…</p>');
+  try{var d=await FJIA.scheda(richiesta)}catch(e){if(mio===turno){var a=main.querySelector(".attesa");if(a)a.textContent=e.message}return}
+  if(mio!==turno)return;d.stato=FJIA.attiva?"Disegno l\'illustrazione…":"Pronta. Rileggila prima di usarla.";if(location.hash!=="#/crea")return;apri(d);
+  if(!FJIA.attiva)return;
+  try{d.foto=await FJIA.immagine(d.titolo);d.stato="Pronta. Rileggila prima di usarla."}catch(e){d.stato="Testo pronto, illustrazione non disponibile."}
+  if(mio===turno&&doc===d){if($("statoia"))$("statoia").textContent=d.stato;anteprima()}}
+function barraCrea(){return '<form class="crea barra">'+ic("wand","gigante")+'<input name="r" required maxlength="200" placeholder="es. caccia al tesoro sui pirati per 8 anni" aria-label="Cosa ti serve"><button class="btn pieno">'+ic("play")+'Crea</button></form>'}
 function disegna(){
-  var p=location.hash.replace(/^#\/?/,"").split("/"),v=viste.hasOwnProperty(p[0])?viste[p[0]]:viste[""],h=v(p[1]);
+  var p=location.hash.replace(/^#\/?/,"").split("/");if(p[0]==="ia"||p[0]==="pdf")p[0]="crea";var v=viste.hasOwnProperty(p[0])?viste[p[0]]:viste[""],h=v(p[1]);
   clearInterval(crono);crono=null;
   main.innerHTML=h||'<h1>Pagina non trovata</h1><a class="btn" href="#/">Bacheca</a>';
   $("menu").classList.remove("aperto");
   $("menu").innerHTML=SEZ.map(function(g){return '<small>'+g[0]+'</small>'+g[1].map(function(n){return '<a href="#/'+n[0]+'"'+(p[0]===n[0]?' aria-current="page"':'')+'>'+ic(n[1])+n[2]+'</a>'}).join("")}).join("");
-  if(p[0]==="attivita")filtra();if(p[0]==="giornata")scaletta();if(p[0]==="pdf"){anteprima();if(document.fonts)document.fonts.load("800 72px 'Bricolage Grotesque'").then(anteprima,function(){})}
+  if(p[0]==="attivita")filtra();if(p[0]==="giornata")scaletta();if(p[0]==="crea"){anteprima();if(document.fonts)document.fonts.load("800 72px 'Bricolage Grotesque'").then(anteprima,function(){})}
 }
 $("tutto").innerHTML=fjMega("","hero",SEZ.reduce(function(l,g){return l.concat(g[1])},[]).map(function(n){return ["#/"+n[0],n[1],n[2],n[3]]}));
 $("tutto").querySelector("h2").textContent="Sezioni";
 function ridisegna(){var y=scrollY;disegna();scrollTo(0,y)}
 function esito(f,t){f.querySelector(".esito").textContent=t}
 
-var MODELLI={
- gioco:["La sfida","Palla morbida, coni, nastro","Dividi il gruppo in due squadre e dai a ciascuna un nome ispirato al tema.|Segna il campo e nascondi al centro l'oggetto da conquistare.|A turno un giocatore per squadra supera il percorso e porta un indizio.|Vince chi ricostruisce per primo la storia."],
- quiz:["Il grande quiz","Fogli, pennarelli, campanella","Forma squadre da quattro o cinque.|Prepara tre domande facili, tre medie e una finale sul tema.|Ogni squadra scrive la risposta e la alza al segnale.|Chi sbaglia può recuperare con un mimo."],
- caccia:["La caccia","Buste, indizi, un piccolo tesoro","Nascondi cinque buste in cinque punti.|In ogni busta metti un enigma legato al tema.|Le squadre partono da tappe diverse.|L'ultimo indizio porta tutti allo stesso tesoro."],
- storia:["Il racconto","Teli e oggetti di scena","Presenta il protagonista e il problema da risolvere.|Assegna un ruolo a ciascuno.|A ogni svolta il gruppo vota cosa succede.|Chiudete in cerchio con la scena preferita."],
- lab:["Il laboratorio","Cartoncino, colla, forbici a punta tonda, colori","Mostra un esempio legato al tema.|Ognuno disegna il proprio progetto.|Si taglia, si incolla e si colora.|Allestite insieme una piccola mostra."]};
-function genera(f){
-  var m=MODELLI[f.tipo.value],tema=f.tema.value.trim(),testo=m[0].toUpperCase()+": "+tema.toUpperCase()+"\nEtà "+f.eta.value+" · "+f.min.value+" minuti\n\nMATERIALI\n"+m[1]+"\n\nSVOLGIMENTO\n"+m[2].split("|").map(function(p,i){return (i+1)+". "+p}).join("\n")+"\n\nPER TUTTI\nOffri ruoli diversi a chi non vuole correre o parlare davanti al gruppo.\n\nATTENZIONI\nControlla lo spazio e le allergie prima di iniziare.";
-  bozza={titolo:m[0]+": "+tema,testo:testo};$("titolo").value=bozza.titolo;$("bozza").value=testo}
-main.addEventListener("input",function(e){var t=e.target,d=t.dataset;if(t.closest("#pdfform"))anteprima();if(t.closest("#filtri"))filtra();if(d.nota){agenda[d.nota].nota=t.value;store("fj-agenda",agenda)}if(t.id==="bozza")bozza.testo=t.value;if(t.id==="titolo")bozza.titolo=t.value});
+main.addEventListener("input",function(e){var t=e.target,d=t.dataset;if(t.closest("#filtri"))filtra();if(d.nota){agenda[d.nota].nota=t.value;store("fj-agenda",agenda)}if(doc&&t.id==="bozza"){doc.testo=t.value;anteprima()}if(doc&&t.id==="titolo"){doc.titolo=t.value;anteprima()}});
 main.addEventListener("change",function(e){var t=e.target,d=t.dataset;
-  if(t.id==="fotopdf"&&t.files[0]){var url=URL.createObjectURL(t.files[0]),im=new Image();im.onload=function(){URL.revokeObjectURL(url);pdfIn.foto=im;$("statopdf").textContent="Immagine aggiunta.";anteprima()};im.onerror=function(){$("statopdf").textContent="Non riesco a leggere l'immagine."};im.src=url}
   if(d.fatta){agenda[d.fatta].fatta=t.checked;store("fj-agenda",agenda)}
   if(t.id==="dapp"){dapp=t.value||oggi();ridisegna()}
   if(t.id==="carica"&&t.files[0])t.files[0].text().then(function(x){var o=JSON.parse(x);if(!Array.isArray(o["fj-agenda"]))throw 0;DATI.forEach(function(k){if(Array.isArray(o[k]))store(k,k==="fj-gruppi"?soloNumeri(o[k]):o[k])});location.reload()}).catch(function(){$("esito").textContent="Il file non è un backup valido."});
 });
 main.addEventListener("submit",function(e){e.preventDefault();var f=e.target,el=f.elements;
-  if(f.id==="piano"){giornata=monta(+el.eta.value,+el.min.value,el.luogo.value);scaletta()}
+  if(f.id==="piano"){temaG=el.tema.value.trim();giornata=monta(+el.eta.value,+el.min.value,el.luogo.value,temaG);scaletta()}
   if(f.id==="metti"){agenda.push({id:f.dataset.id,data:el.data.value,gruppo:el.gruppo.value});store("fj-agenda",agenda);giorno=el.data.value;mese=giorno.slice(0,7);esito(f,"Messa in agenda")}
   if(f.id==="aggiungi"){agenda.push({id:el.id.value,data:giorno,gruppo:el.gruppo.value});store("fj-agenda",agenda);ridisegna()}
   if(f.id==="incartella"){var i=el.c.value;if(i===""){var n=el.nuova.value.trim();if(!n)return esito(f,"Scrivi un nome");i=cartelle.push({nome:n,ids:[]})-1}var c=cartelle[i];if(!c.ids.includes(f.dataset.id))c.ids.push(f.dataset.id);store("fj-cartelle",cartelle);var msg="In "+c.nome;ridisegna();esito($("incartella"),msg)}
@@ -155,19 +155,18 @@ main.addEventListener("submit",function(e){e.preventDefault();var f=e.target,el=
   if(f.id==="nuovogruppo"){var nome=el.nome.value.trim();if(nome){gsel=gruppi.push({nome:nome,eta:el.eta.value,quanti:+el.quanti.value,presenze:{}})-1;store("fj-gruppi",gruppi);ridisegna()}}
   if(f.id==="presenze"){gruppi[gsel].presenze[dapp]=+el.n.value;store("fj-gruppi",gruppi);ridisegna()}
   if(f.id==="profilo"){store("fj-nome",el.nome.value.trim());location.reload()}
-  if(f.id==="genera")genera(el);
+  if(f.classList.contains("crea")&&el.r.value.trim())crea(el.r.value.trim());
 });
 var orologio=document.createElement("button");orologio.id="orologio";orologio.hidden=true;document.body.appendChild(orologio);
 orologio.onclick=function(){clearInterval(timer);orologio.hidden=true};
 function tic(){var s=Math.max(0,Math.round((resta-Date.now())/1000));orologio.textContent=s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" · ferma":"Tempo! Chiudi";if(!s)clearInterval(timer)}
 main.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
   if("stampa" in d)print();
-  if("pdfBozza" in d)apriPdf($("titolo").value,$("bozza").value);
+  if(d.esempio)crea(d.esempio);
+  if("pdfGiornata" in d&&giornata){var t=0;apriPdf("La giornata"+(giornata.tema?": "+giornata.tema:""),giornata.l.map(function(a,i){var x="TAPPA "+(i+1)+": "+a.title.toUpperCase()+"\nDal minuto "+t+", "+a.durata+" minuti. Serve: "+a.materiali+(giornata.tema?"\n"+lancio(giornata.tema,i,giornata.l.length):"")+"\n";t+=a.durata;return x}).join("\n"))}
   if(d.pdfScheda){var sc=D.schede.concat(mie).find(function(x){return x.id===d.pdfScheda});apriPdf(sc.title,sc.testo)}
   if(d.pdfGioco){var a=att(d.pdfGioco);apriPdf(a.title,"MATERIALI\n"+a.materiali+"\n\nCOME SI FA\n"+a.passi.map(function(p,i){return (i+1)+". "+p}).join("\n")+(a.variante?"\n\nVARIANTE\n"+a.variante:""))}
-  if("prompt" in d){var f=$("pdfform").elements,t="Crea un'illustrazione orizzontale per bambini, colorata, in stile piatto, senza testo e senza persone reali. Tema: "+(f.titolo.value||FJPDF.temi[f.tema.value].nome)+". Aggiungi decorazioni ai bordi.";navigator.clipboard.writeText(t).then(function(){$("statopdf").textContent="Richiesta copiata: incollala in ChatGPT."},function(){$("statopdf").textContent=t})}
-  if("viaFoto" in d){pdfIn.foto=null;$("fotopdf").value="";$("statopdf").textContent="";anteprima()}
-  if("scaricaPdf" in d){if(!pagine.length)return;var u=URL.createObjectURL(FJPDF.pdf(pagine)),l=document.createElement("a");l.href=u;l.download=(pdfIn.titolo||"scheda").replace(/[^\p{L}\p{N} ]/gu,"").trim()+".pdf";l.click();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
+  if("scaricaPdf" in d){if(!pagine.length)return;var u=URL.createObjectURL(FJPDF.pdf(pagine)),l=document.createElement("a");l.href=u;l.download=((doc&&doc.titolo)||"scheda").replace(/[^\p{L}\p{N} ]/gu,"").trim()+".pdf";l.click();setTimeout(function(){URL.revokeObjectURL(u)},2000)}
   if(d.giorno){giorno=d.giorno;mese=giorno.slice(0,7);ridisegna()}
   if(d.mese){var x=new Date(+mese.slice(0,4),+mese.slice(5)-1+ +d.mese,1);giorno=oggi(x);mese=giorno.slice(0,7);ridisegna()}
   if(d.togli){agenda.splice(+d.togli,1);store("fj-agenda",agenda);ridisegna()}
@@ -180,7 +179,7 @@ main.addEventListener("click",function(e){var b=e.target.closest("button");if(!b
   if("elimina" in d&&confirm("Eliminare il gruppo?")){gruppi.splice(gsel,1);gsel=0;store("fj-gruppi",gruppi);ridisegna()}
   if(d.viaCartella&&confirm("Eliminare la cartella?")){cartelle.splice(+d.viaCartella,1);store("fj-cartelle",cartelle);location.hash="#/cartelle"}
   if(d.viaScheda&&confirm("Eliminare la scheda?")){mie=mie.filter(function(s){return s.id!==d.viaScheda});store("fj-mieschede",mie);location.hash="#/schede"}
-  if("salvaScheda" in d){var testo=$("bozza").value.trim();if(!testo)return;var s={id:"mia"+Date.now(),title:$("titolo").value.trim()||"Scheda",testo:testo,mia:true};mie.push(s);store("fj-mieschede",mie);location.hash="#/schede/"+s.id}
+  if("salvaScheda" in d&&doc){var s={id:"mia"+Date.now(),title:doc.titolo.trim()||"Scheda",testo:doc.testo,mia:true};mie.push(s);store("fj-mieschede",mie);location.hash="#/schede/"+s.id}
   if(d.timer){clearInterval(timer);resta=Date.now()+d.timer*60000;orologio.hidden=false;tic();timer=setInterval(tic,500)}
   if("crono" in d){if(crono){clearInterval(crono);crono=null}else{var t0=Date.now();crono=setInterval(function(){$("crono").textContent=((Date.now()-t0)/1000).toFixed(1)},100)}}
   if(d.dado)$("dado").textContent=1+Math.floor(Math.random()*d.dado);

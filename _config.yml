@@ -1,9 +1,9 @@
 title: Feli Jones
-description: Il portale di giochi, attività e schede pronte per educatori e animatori
+description: Il portale di giochi, attività e schede pronte per scuole, associazioni e parrocchie
 lang: it
 future: true
 permalink: /blog/:title/
-exclude: [README.md, IMMAGINI.md]
+exclude: [README.md, IMMAGINI.md, ia]
 defaults:
   - scope: {path: "", type: posts}
     values: {layout: post}

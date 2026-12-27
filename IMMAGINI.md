@@ -11,17 +11,17 @@ Le immagini sono **pubbliche**, anche quelle delle attività. Niente foto di min
 |---|---|---|
 | hero | quadrata 1600×1600 | Home, in alto |
 | accedi | quadrata 1200×1200 | Pagina Accedi |
-| oratori | 1200×900 | Home, Pensato per |
 | centri-estivi | 1200×900 | Home, Pensato per |
-| doposcuola | 1200×900 | Home, Pensato per |
+| scuole | 1200×900 | Home e pagina Scuole |
+| associazioni | 1200×900 | Home e pagina Associazioni |
+| parrocchie | 1200×900 | Home e pagina Parrocchie |
+| funzione-crea | 1200×900 | Funzioni |
 | chi-siamo | 1200×900 | Chi siamo |
 | funzione-cerca | 1200×900 | Funzioni: cerca |
 | funzione-agenda | 1200×900 | Funzioni: agenda |
 | funzione-gruppi | 1200×900 | Funzioni: gruppi |
 | funzione-strumenti | 1200×900 | Funzioni: strumenti |
-| funzione-pdf | 1200×900 | Funzioni |
 | funzione-cartelle | 1200×900 | Funzioni |
-| funzione-ia | 1200×900 | Funzioni |
 
 ## Blog ([carica qui](https://github.com/gabrielmatteojones/feli-jones/upload/main/assets/img/blog))
 
@@ -38,6 +38,12 @@ Misure: 1200×900.
 
 | File | Attività |
 |---|---|
+| il-consiglio-dei-ragazzi | Il consiglio dei ragazzi |
+| il-racconto-in-scena | Il racconto in scena |
+| cerchio-del-grazie | Cerchio del grazie |
+| la-mappa-del-quartiere | La mappa del quartiere |
+| intervista-impossibile | Intervista impossibile |
+| il-patto-del-gruppo | Il patto del gruppo |
 | bandiera-genovese | Bandiera genovese |
 | caccia-al-tesoro-a-indizi | Caccia al tesoro a indizi |
 | cerca-qualcuno-che | Cerca qualcuno che |
@@ -118,3 +124,6 @@ Misure: 1200×900.
 | users |
 | wand |
 | print |
+| pin |
+| sun |
+| home |

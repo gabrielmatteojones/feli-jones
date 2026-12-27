@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="{{ '/assets/stile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}">
+<body class="portale" data-enc="{{ '/assets/contenuti.enc.json' | relative_url }}" data-accedi="{{ '/accedi/' | relative_url }}" data-base="{{ '/' | relative_url }}" data-ia="{{ site.data.ia.url }}">
 {% include sprite.html %}
 <header class="testata"><div class="wrap">
 <a class="logo" href="#/">Feli Jones</a>
@@ -30,6 +30,7 @@ addEventListener("error",aiuto);addEventListener("unhandledrejection",aiuto);set
 <script src="{{ '/assets/chiave.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/sito.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/pdf.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/ia.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/app.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

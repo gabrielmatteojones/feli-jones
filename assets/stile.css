@@ -176,3 +176,7 @@ td input:not([type=checkbox]){min-width:150px;width:100%}
 .modulo label.riga-check{display:flex;gap:8px;align-items:center}
 .anteprima-pdf{display:grid;gap:12px}.anteprima-pdf canvas{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 18px #0004}
 .modulo label textarea,.modulo label input{font-weight:400}
+.crea{margin-block:14px;background:var(--panel);border:3px solid #4a2f86}.crea input{font-size:20px;background:none}
+.attesa{display:flex;align-items:center;gap:14px;font:800 24px var(--d)}
+.filtri label.tema{flex:1 1 260px}.filtri label.tema input{flex:1;min-width:0}
+a.scheda-foto{text-decoration:none}

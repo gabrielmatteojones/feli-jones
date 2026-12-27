@@ -10,7 +10,7 @@ var u=document.getElementById("utente"),nome,dentro;
 try{dentro=!!localStorage.getItem("fj-chiave");nome=JSON.parse(localStorage.getItem("fj-nome"))}catch(e){}
 if(u&&dentro){
   var b=u.dataset.base;nome=nome||"Utente";
-  u.innerHTML='<div class="tendina"><button class="chi" aria-expanded="false"><i></i><span></span>'+ic("down")+'</button><div class="mega">'+fjMega("","accedi",[["app/","home","Bacheca","c1"],["app/#/agenda","cal","Agenda","c3"],["app/#/cartelle","folder","Cartelle","c2"],["app/#/ia","wand","Box IA","c6"],["app/#/pdf","print","Crea PDF","c1"],["app/#/profilo","user","Profilo","c4"],["prezzi/","card","Piani","c5"]].map(function(v){return [b+v[0],v[1],v[2],v[3]]}),'<button id="esci"><figure class="foto">'+fjImg("menu/out")+'</figure><span class="c7">'+ic("out")+'<b>Esci</b></span></button>')+'</div></div>';
+  u.innerHTML='<div class="tendina"><button class="chi" aria-expanded="false"><i></i><span></span>'+ic("down")+'</button><div class="mega">'+fjMega("","accedi",[["app/","home","Bacheca","c1"],["app/#/agenda","cal","Agenda","c3"],["app/#/cartelle","folder","Cartelle","c2"],["app/#/crea","wand","Crea","c6"],["app/#/profilo","user","Profilo","c4"],["prezzi/","card","Piani","c5"]].map(function(v){return [b+v[0],v[1],v[2],v[3]]}),'<button id="esci"><figure class="foto">'+fjImg("menu/out")+'</figure><span class="c7">'+ic("out")+'<b>Esci</b></span></button>')+'</div></div>';
   u.querySelector(".mega-eroe h2").textContent="Ciao "+nome;
   u.querySelector("i").textContent=nome.charAt(0).toUpperCase();u.querySelector("span").textContent=nome;
 }

@@ -4,10 +4,16 @@
     - {nome: Funzioni, url: /funzioni/, icona: grid, nota: Tutto quello che fa, colore: c1}
     - {nome: Agenda e diario, url: "/funzioni/#agenda", icona: cal, nota: Programmi e annoti, colore: c2}
     - {nome: Cartelle di giochi, url: "/funzioni/#cartelle", icona: folder, nota: Raccolte pronte, colore: c3}
-    - {nome: Box IA, url: "/funzioni/#ia", icona: wand, nota: Demo, colore: c4}
-    - {nome: Crea PDF, url: "/funzioni/#pdf", icona: print, nota: Schede decorate, colore: c1}
+    - {nome: Crea da solo, url: "/funzioni/#crea", icona: wand, nota: Scrivi e scarica, colore: c4}
     - {nome: Strumenti, url: "/funzioni/#strumenti", icona: dice, nota: "Timer, dado, squadre", colore: c5}
     - {nome: Accedi, url: /accedi/, icona: key, nota: Entra, colore: c6}
+- nome: Per chi
+  icona: pin
+  voci:
+    - {nome: Scuole, url: /per/scuole/, icona: book, nota: Classi e doposcuola, colore: c3}
+    - {nome: Associazioni, url: /per/associazioni/, icona: users, nota: Volontari e centri, colore: c5}
+    - {nome: Parrocchie, url: /per/parrocchie/, icona: home, nota: Oratori e gruppi, colore: c1}
+    - {nome: Centri estivi, url: /per/centri-estivi/, icona: sun, nota: Settimane intere, colore: c2}
 - nome: Piani
   icona: card
   voci:
