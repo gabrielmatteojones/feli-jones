@@ -6,20 +6,17 @@
 <body data-base="{{ '/' | relative_url }}">
 {% include sprite.html %}
 <header id="barra">
-  <a class="logo" href="#/"><span>Feli</span><span>Jones</span></a>
+  <a class="logo" href="#/giochi"><span>Feli</span><span>Jones</span></a>
   <nav id="nav" aria-label="Sezioni">
-    <a href="#/" data-v="">{% include ic.html n="home" %}<b>Home</b></a>
     <a href="#/giochi" data-v="giochi">{% include ic.html n="dice" %}<b>Giochi</b></a>
     <a href="#/attivita" data-v="attivita">{% include ic.html n="scissors" %}<b>Attività</b></a>
     <a href="#/schede" data-v="schede">{% include ic.html n="file" %}<b>Schede</b></a>
-    <a href="#/lista" data-v="lista">{% include ic.html n="heart" %}<b>La mia lista</b></a>
   </nav>
   <label class="cerca">{% include ic.html n="search" %}<input id="q" type="search" placeholder="Cerca" aria-label="Cerca"></label>
   <button id="esci" class="tondo" aria-label="Esci" title="Esci">{% include ic.html n="out" %}</button>
 </header>
 <main id="main"></main>
 <div id="scheda" hidden role="dialog" aria-modal="true"></div>
-<div id="gioco" hidden role="dialog" aria-modal="true"></div>
 {% include elenco-foto.html %}
 <script src="{{ '/assets/chiave.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/pdf.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
